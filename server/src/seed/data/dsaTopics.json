@@ -1,0 +1,192 @@
+[
+  {
+    "title": "Arrays",
+    "slug": "arrays",
+    "description": "Master contiguous memory arrays, prefix sums, sliding windows, Kadane's algorithm, and two-pointer traversal patterns.",
+    "order": 1,
+    "difficultyLevel": "Beginner",
+    "subtopics": [
+      { "title": "Traversal & Frequency Arrays", "description": "Linear scans, prefix sums, and in-place indexing." },
+      { "title": "Two Pointers", "description": "Pair sums, partitioning, and removing duplicates in O(n)." },
+      { "title": "Sliding Window", "description": "Fixed and variable size subarrays with O(1) amortized updates." },
+      { "title": "Kadane & Subarray Sums", "description": "Maximum subarray sum and hash map prefix differences." }
+    ],
+    "resources": [
+      { "title": "GeeksforGeeks – Array Data Structure", "url": "https://www.geeksforgeeks.org/array-data-structure/", "type": "article" },
+      { "title": "NeetCode – Arrays & Hashing Roadmap", "url": "https://neetcode.io/roadmap", "type": "practice" },
+      { "title": "CP-Algorithms – Prefix Sums & Fenwick Basics", "url": "https://cp-algorithms.com/", "type": "doc" }
+    ]
+  },
+  {
+    "title": "Strings",
+    "slug": "strings",
+    "description": "Learn string manipulation, anagrams, palindrome checks, sliding window substrings, and pattern matching.",
+    "order": 2,
+    "difficultyLevel": "Beginner",
+    "subtopics": [
+      { "title": "Character Frequency & Anagrams", "description": "Counting arrays and hash maps for anagram problems." },
+      { "title": "Palindromes & Expand Around Center", "description": "Two-pointer checks and longest palindromic substrings." },
+      { "title": "Pattern Matching & KMP", "description": "Prefix function (LPS array) and substring search in O(n + m)." }
+    ],
+    "resources": [
+      { "title": "GeeksforGeeks – String Data Structure", "url": "https://www.geeksforgeeks.org/string-data-structure/", "type": "article" },
+      { "title": "CP-Algorithms – Prefix Function (KMP)", "url": "https://cp-algorithms.com/string/prefix-function.html", "type": "doc" },
+      { "title": "MDN – JavaScript String Reference", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String", "type": "doc" }
+    ]
+  },
+  {
+    "title": "Searching",
+    "slug": "searching",
+    "description": "Binary search on sorted arrays, rotated arrays, lower/upper bounds, and binary search on answer spaces.",
+    "order": 3,
+    "difficultyLevel": "Beginner",
+    "subtopics": [
+      { "title": "Standard & Lower/Upper Bound", "description": "Overflow-safe midpoint calculation and boundary indices." },
+      { "title": "Rotated Sorted Arrays", "description": "Identifying sorted halves and pivot elements in O(log n)." },
+      { "title": "Binary Search on Answer", "description": "Monotonic predicate feasibility checks for allocation/capacity problems." }
+    ],
+    "resources": [
+      { "title": "CP-Algorithms – Binary Search", "url": "https://cp-algorithms.com/num_methods/binary_search.html", "type": "doc" },
+      { "title": "GeeksforGeeks – Binary Search", "url": "https://www.geeksforgeeks.org/binary-search/", "type": "article" },
+      { "title": "NeetCode – Binary Search Track", "url": "https://neetcode.io/roadmap", "type": "practice" }
+    ]
+  },
+  {
+    "title": "Sorting",
+    "slug": "sorting",
+    "description": "Comparison and linear-time sorting algorithms, merge sort divide-and-conquer, quicksort partitioning, and custom comparators.",
+    "order": 4,
+    "difficultyLevel": "Beginner",
+    "subtopics": [
+      { "title": "Insertion, Selection & Bubble Sort", "description": "O(n^2) fundamentals, stability, and adaptive behavior." },
+      { "title": "Merge Sort & Inversion Count", "description": "Divide-and-conquer O(n log n) sorting and counting inversions." },
+      { "title": "Quick Sort & Quick Select", "description": "Lomuto/Hoare partitioning and finding k-th order statistics." },
+      { "title": "Intervals & Custom Comparators", "description": "Merging intervals and activity scheduling." }
+    ],
+    "resources": [
+      { "title": "GeeksforGeeks – Sorting Algorithms", "url": "https://www.geeksforgeeks.org/sorting-algorithms/", "type": "article" },
+      { "title": "VisuAlgo – Sorting Visualizations", "url": "https://visualgo.net/en/sorting", "type": "practice" },
+      { "title": "Programiz – Merge Sort Guide", "url": "https://www.programiz.com/dsa/merge-sort", "type": "article" }
+    ]
+  },
+  {
+    "title": "Linked Lists",
+    "slug": "linked-lists",
+    "description": "Singly and doubly linked lists, pointer rewiring, Floyd's cycle detection, fast/slow pointers, and LRU cache design.",
+    "order": 5,
+    "difficultyLevel": "Intermediate",
+    "subtopics": [
+      { "title": "Reversal & Dummy Head Pattern", "description": "Iterative and recursive reversal, merging sorted lists." },
+      { "title": "Fast & Slow Pointers", "description": "Middle node, cycle detection, and cycle entry point." },
+      { "title": "Doubly Linked List & LRU Cache", "description": "O(1) get/put combining hash map and doubly linked list." }
+    ],
+    "resources": [
+      { "title": "GeeksforGeeks – Linked List Data Structure", "url": "https://www.geeksforgeeks.org/data-structures/linked-list/", "type": "article" },
+      { "title": "VisuAlgo – Linked List Visualizer", "url": "https://visualgo.net/en/list", "type": "practice" },
+      { "title": "NeetCode – Linked List Problems", "url": "https://neetcode.io/roadmap", "type": "practice" }
+    ]
+  },
+  {
+    "title": "Stacks",
+    "slug": "stacks",
+    "description": "LIFO structures, bracket balancing, expression evaluation, min-stack design, and monotonic stack techniques.",
+    "order": 6,
+    "difficultyLevel": "Intermediate",
+    "subtopics": [
+      { "title": "Balanced Parentheses & Expressions", "description": "Matching brackets and evaluating Reverse Polish Notation." },
+      { "title": "Monotonic Stack", "description": "Next greater element, daily temperatures, and histogram area." },
+      { "title": "Design Problems", "description": "Min Stack in O(1) time and queue using two stacks." }
+    ],
+    "resources": [
+      { "title": "GeeksforGeeks – Stack Data Structure", "url": "https://www.geeksforgeeks.org/stack-data-structure/", "type": "article" },
+      { "title": "CP-Algorithms – Stack & Queue Modifications", "url": "https://cp-algorithms.com/data_structures/stack_queue_modification.html", "type": "doc" },
+      { "title": "Programiz – Stack Data Structure", "url": "https://www.programiz.com/dsa/stack", "type": "article" }
+    ]
+  },
+  {
+    "title": "Queues",
+    "slug": "queues",
+    "description": "FIFO queues, circular buffers, double-ended queues (deque), sliding window maximum, and BFS level traversal.",
+    "order": 7,
+    "difficultyLevel": "Intermediate",
+    "subtopics": [
+      { "title": "Circular Queue & Ring Buffers", "description": "Fixed-capacity queue implementation without shifting elements." },
+      { "title": "Monotonic Deque", "description": "Sliding window maximum in O(n) linear time." },
+      { "title": "Priority Queue / Heap Basics", "description": "Top-K elements, k-th largest, and task scheduling." }
+    ],
+    "resources": [
+      { "title": "GeeksforGeeks – Queue Data Structure", "url": "https://www.geeksforgeeks.org/queue-data-structure/", "type": "article" },
+      { "title": "Programiz – Queue Data Structure", "url": "https://www.programiz.com/dsa/queue", "type": "article" },
+      { "title": "CP-Algorithms – Minimum Queue", "url": "https://cp-algorithms.com/data_structures/stack_queue_modification.html", "type": "doc" }
+    ]
+  },
+  {
+    "title": "Trees",
+    "slug": "trees",
+    "description": "Binary trees, BST properties, DFS/BFS traversals, diameter, lowest common ancestor, and trie basics.",
+    "order": 8,
+    "difficultyLevel": "Intermediate",
+    "subtopics": [
+      { "title": "DFS Traversals (Inorder, Preorder, Postorder)", "description": "Recursive and iterative traversals and height/diameter." },
+      { "title": "Level Order BFS & Views", "description": "Right/left view, zigzag traversal, and vertical order." },
+      { "title": "Binary Search Trees & LCA", "description": "BST validation, k-th smallest, and Lowest Common Ancestor." }
+    ],
+    "resources": [
+      { "title": "GeeksforGeeks – Binary Tree Data Structure", "url": "https://www.geeksforgeeks.org/binary-tree-data-structure/", "type": "article" },
+      { "title": "VisuAlgo – Binary Search Tree", "url": "https://visualgo.net/en/bst", "type": "practice" },
+      { "title": "NeetCode – Trees Roadmap", "url": "https://neetcode.io/roadmap", "type": "practice" }
+    ]
+  },
+  {
+    "title": "Graphs",
+    "slug": "graphs",
+    "description": "Graph representations, BFS/DFS, cycle detection, topological sort, Union-Find (DSU), and shortest path algorithms.",
+    "order": 9,
+    "difficultyLevel": "Advanced",
+    "subtopics": [
+      { "title": "BFS, DFS & Connected Components", "description": "Grid islands, bipartite check, and shortest path in unweighted graphs." },
+      { "title": "Topological Sort (Kahn's & DFS)", "description": "Course schedule dependency ordering and cycle detection in DAGs." },
+      { "title": "Dijkstra & Disjoint Set Union", "description": "Weighted shortest paths and Kruskal's MST with path compression." }
+    ],
+    "resources": [
+      { "title": "CP-Algorithms – Graph Traversal & Shortest Paths", "url": "https://cp-algorithms.com/graph/breadth-first-search.html", "type": "doc" },
+      { "title": "GeeksforGeeks – Graph Data Structure", "url": "https://www.geeksforgeeks.org/graph-data-structure-and-algorithms/", "type": "article" },
+      { "title": "VisuAlgo – Graph Traversal", "url": "https://visualgo.net/en/dfsbfs", "type": "practice" }
+    ]
+  },
+  {
+    "title": "Recursion",
+    "slug": "recursion",
+    "description": "Base cases, call stack reasoning, divide-and-conquer, and backtracking for subsets, permutations, and constraint search.",
+    "order": 10,
+    "difficultyLevel": "Intermediate",
+    "subtopics": [
+      { "title": "Recurrence Relations & Call Stack", "description": "Tracing recursion trees and space complexity of stack frames." },
+      { "title": "Subsets & Combinations", "description": "Include/exclude choices and pruning duplicate branches." },
+      { "title": "Permutations & N-Queens Backtracking", "description": "Constraint satisfaction with state undo." }
+    ],
+    "resources": [
+      { "title": "GeeksforGeeks – Recursion & Backtracking", "url": "https://www.geeksforgeeks.org/recursion/", "type": "article" },
+      { "title": "Programiz – Recursion Tutorial", "url": "https://www.programiz.com/dsa/recursion", "type": "article" },
+      { "title": "NeetCode – Backtracking Track", "url": "https://neetcode.io/roadmap", "type": "practice" }
+    ]
+  },
+  {
+    "title": "Dynamic Programming",
+    "slug": "dynamic-programming",
+    "description": "Overlapping subproblems, memoization vs tabulation, 1D/2D DP, knapsack variants, and longest common subsequence.",
+    "order": 11,
+    "difficultyLevel": "Advanced",
+    "subtopics": [
+      { "title": "1D DP (Climbing Stairs, House Robber)", "description": "State transitions and O(1) space optimization." },
+      { "title": "0/1 & Unbounded Knapsack", "description": "Subset sum, coin change, and partition equal subset sum." },
+      { "title": "Grid & String DP (LCS, Edit Distance)", "description": "2D state tables on matrices and pairs of sequences." },
+      { "title": "Longest Increasing Subsequence", "description": "O(n^2) DP and O(n log n) patience sorting optimization." }
+    ],
+    "resources": [
+      { "title": "CP-Algorithms – Dynamic Programming Intro", "url": "https://cp-algorithms.com/dynamic_programming/intro-to-dp.html", "type": "doc" },
+      { "title": "GeeksforGeeks – Dynamic Programming", "url": "https://www.geeksforgeeks.org/dynamic-programming/", "type": "article" },
+      { "title": "NeetCode – 1D & 2D Dynamic Programming", "url": "https://neetcode.io/roadmap", "type": "practice" }
+    ]
+  }
+]

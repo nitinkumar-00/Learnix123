@@ -1,0 +1,842 @@
+[
+  {
+    "title": "Two Sum Indices",
+    "slug": "two-sum-indices",
+    "dsaTopicSlug": "arrays",
+    "difficulty": "Easy",
+    "topicTags": ["Arrays", "Hash Map"],
+    "description": "Given an integer `n`, an array `nums` of `n` integers, and an integer `target`, find the two distinct 0-based indices `i` and `j` (`i < j`) such that `nums[i] + nums[j] == target`.\n\n**Input Format**\n- First line: two space-separated integers `n` and `target`\n- Second line: `n` space-separated integers `nums[0..n-1]`\n\n**Output Format**\n- Print two space-separated integers `i j` (`i < j`). Exactly one valid pair is guaranteed.",
+    "constraints": "2 <= n <= 10^5\n-10^9 <= nums[i], target <= 10^9",
+    "examples": [
+      { "input": "4 9\n2 7 11 15", "output": "0 1", "explanation": "nums[0] + nums[1] = 2 + 7 = 9" },
+      { "input": "3 6\n3 2 4", "output": "1 2", "explanation": "nums[1] + nums[2] = 2 + 4 = 6" }
+    ],
+    "sampleTestCases": [
+      { "input": "4 9\n2 7 11 15", "expectedOutput": "0 1" },
+      { "input": "3 6\n3 2 4", "expectedOutput": "1 2" }
+    ],
+    "hiddenTestCases": [
+      { "input": "2 6\n3 3", "expectedOutput": "0 1" },
+      { "input": "5 -8\n-1 -2 -3 -4 -5", "expectedOutput": "2 4" },
+      { "input": "4 0\n-3 4 3 90", "expectedOutput": "0 2" }
+    ],
+    "starterCode": {
+      "cpp": "#include <iostream>\n#include <vector>\n#include <unordered_map>\nusing namespace std;\n\nint main() {\n    int n; long long target;\n    if (!(cin >> n >> target)) return 0;\n    vector<long long> nums(n);\n    for (int i = 0; i < n; ++i) cin >> nums[i];\n    // Write your solution here\n    return 0;\n}\n",
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        long target = sc.nextLong();\n        long[] nums = new long[n];\n        for (int i = 0; i < n; i++) nums[i] = sc.nextLong();\n        // Write your solution here\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    if not data: return\n    n, target = int(data[0]), int(data[1])\n    nums = list(map(int, data[2:2+n]))\n    # Write your solution here\n\nsolve()\n",
+      "javascript": "const fs = require('fs');\nconst data = fs.readFileSync(0, 'utf8').trim().split(/\\s+/);\nif (data[0]) {\n  const n = Number(data[0]);\n  const target = Number(data[1]);\n  const nums = data.slice(2, 2 + n).map(Number);\n  // Write your solution here\n}\n"
+    }
+  },
+  {
+    "title": "Valid Alphanumeric Palindrome",
+    "slug": "valid-palindrome-alphanumeric",
+    "dsaTopicSlug": "strings",
+    "difficulty": "Easy",
+    "topicTags": ["Strings", "Two Pointers"],
+    "description": "Given a single line string `s`, consider only alphanumeric characters and ignore case. Print `YES` if it reads the same forward and backward, otherwise print `NO`.\n\n**Input Format**\n- One line containing string `s`\n\n**Output Format**\n- Print `YES` or `NO`.",
+    "constraints": "1 <= |s| <= 10^5",
+    "examples": [
+      { "input": "A man, a plan, a canal: Panama", "output": "YES", "explanation": "\"amanaplanacanalpanama\" is a palindrome." },
+      { "input": "race a car", "output": "NO", "explanation": "\"raceacar\" is not a palindrome." }
+    ],
+    "sampleTestCases": [
+      { "input": "A man, a plan, a canal: Panama", "expectedOutput": "YES" },
+      { "input": "race a car", "expectedOutput": "NO" }
+    ],
+    "hiddenTestCases": [
+      { "input": "0P", "expectedOutput": "NO" },
+      { "input": "Was it a car or a cat I saw?", "expectedOutput": "YES" },
+      { "input": "   !!!   ", "expectedOutput": "YES" }
+    ],
+    "starterCode": {
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string s;\n    getline(cin, s);\n    // Write your solution here\n    return 0;\n}\n",
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.hasNextLine() ? sc.nextLine() : \"\";\n        // Write your solution here\n    }\n}\n",
+      "python": "import sys\ns = sys.stdin.readline().rstrip('\\n')\n# Write your solution here\n",
+      "javascript": "const fs = require('fs');\nconst s = fs.readFileSync(0, 'utf8').replace(/\\r?\\n$/, '');\n// Write your solution here\n"
+    }
+  },
+  {
+    "title": "Maximum Element and Array Sum",
+    "slug": "maximum-element-and-sum",
+    "dsaTopicSlug": "arrays",
+    "difficulty": "Easy",
+    "topicTags": ["Arrays", "Basics"],
+    "description": "Given `n` integers, compute both the maximum element and the sum of all elements in a single pass.\n\n**Input Format**\n- First line: integer `n`\n- Second line: `n` space-separated integers\n\n**Output Format**\n- Print `<max> <sum>` separated by a single space.",
+    "constraints": "1 <= n <= 10^5\n-10^9 <= arr[i] <= 10^9",
+    "examples": [
+      { "input": "5\n1 9 -2 4 3", "output": "9 15", "explanation": "Max is 9, sum is 1+9-2+4+3 = 15." },
+      { "input": "3\n-5 -2 -9", "output": "-2 -16", "explanation": "Max is -2, sum is -16." }
+    ],
+    "sampleTestCases": [
+      { "input": "5\n1 9 -2 4 3", "expectedOutput": "9 15" },
+      { "input": "3\n-5 -2 -9", "expectedOutput": "-2 -16" }
+    ],
+    "hiddenTestCases": [
+      { "input": "1\n42", "expectedOutput": "42 42" },
+      { "input": "4\n0 0 0 0", "expectedOutput": "0 0" },
+      { "input": "4\n1000000000 1000000000 -1000000000 5", "expectedOutput": "1000000000 1000000005" }
+    ],
+    "starterCode": {
+      "cpp": "#include <iostream>\nusing namespace std;\nint main() {\n    int n; cin >> n;\n    // Write your solution here\n    return 0;\n}\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        // Write your solution here\n    }\n}\n",
+      "python": "import sys\ndata = list(map(int, sys.stdin.read().split()))\n# Write your solution here\n",
+      "javascript": "const fs = require('fs');\nconst data = fs.readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\n// Write your solution here\n"
+    }
+  },
+  {
+    "title": "Reverse Words in a String",
+    "slug": "reverse-words-in-string",
+    "dsaTopicSlug": "strings",
+    "difficulty": "Easy",
+    "topicTags": ["Strings", "Two Pointers"],
+    "description": "Given a string `s` containing words separated by one or more spaces, reverse the order of words and output them joined by a single space with no leading or trailing spaces.\n\n**Input Format**\n- A single line string `s`\n\n**Output Format**\n- Reversed words separated by a single space.",
+    "constraints": "1 <= |s| <= 10^4",
+    "examples": [
+      { "input": "the sky is blue", "output": "blue is sky the", "explanation": "" },
+      { "input": "  hello   world  ", "output": "world hello", "explanation": "Extra spaces removed." }
+    ],
+    "sampleTestCases": [
+      { "input": "the sky is blue", "expectedOutput": "blue is sky the" },
+      { "input": "  hello   world  ", "expectedOutput": "world hello" }
+    ],
+    "hiddenTestCases": [
+      { "input": "a good   example", "expectedOutput": "example good a" },
+      { "input": "Learnix", "expectedOutput": "Learnix" },
+      { "input": "  one  two   three ", "expectedOutput": "three two one" }
+    ],
+    "starterCode": {
+      "cpp": "#include <iostream>\n#include <sstream>\n#include <vector>\nusing namespace std;\nint main() {\n    string line; getline(cin, line);\n    // Write your solution here\n    return 0;\n}\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String line = sc.hasNextLine() ? sc.nextLine() : \"\";\n        // Write your solution here\n    }\n}\n",
+      "python": "import sys\ns = sys.stdin.read()\n# Write your solution here\n",
+      "javascript": "const fs = require('fs');\nconst s = fs.readFileSync(0, 'utf8');\n// Write your solution here\n"
+    }
+  },
+  {
+    "title": "Valid Parentheses",
+    "slug": "valid-parentheses",
+    "dsaTopicSlug": "stacks",
+    "difficulty": "Easy",
+    "topicTags": ["Stacks", "Strings"],
+    "description": "Given a string `s` consisting only of the characters `(`, `)`, `{`, `}`, `[`, and `]`, print `true` if the brackets are properly matched and nested, otherwise `false`.\n\n**Input Format**\n- One line string `s`\n\n**Output Format**\n- Print `true` or `false`.",
+    "constraints": "1 <= |s| <= 10^4",
+    "examples": [
+      { "input": "()[]{}", "output": "true", "explanation": "" },
+      { "input": "([)]", "output": "false", "explanation": "Mismatched nesting." }
+    ],
+    "sampleTestCases": [
+      { "input": "()[]{}", "expectedOutput": "true" },
+      { "input": "([)]", "expectedOutput": "false" }
+    ],
+    "hiddenTestCases": [
+      { "input": "{[()]}", "expectedOutput": "true" },
+      { "input": "(((", "expectedOutput": "false" },
+      { "input": "]", "expectedOutput": "false" }
+    ],
+    "starterCode": {
+      "cpp": "#include <iostream>\n#include <stack>\nusing namespace std;\nint main() {\n    string s; cin >> s;\n    // Write your solution here\n    return 0;\n}\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.next();\n        // Write your solution here\n    }\n}\n",
+      "python": "import sys\ns = sys.stdin.read().strip()\n# Write your solution here\n",
+      "javascript": "const fs = require('fs');\nconst s = fs.readFileSync(0, 'utf8').trim();\n// Write your solution here\n"
+    }
+  },
+  {
+    "title": "Binary Search Index",
+    "slug": "binary-search-index",
+    "dsaTopicSlug": "searching",
+    "difficulty": "Easy",
+    "topicTags": ["Searching", "Binary Search"],
+    "description": "Given a sorted array of `n` distinct integers in ascending order and a `target`, find the 0-based index of `target` in `O(log n)` time. Print `-1` if not found.\n\n**Input Format**\n- First line: `n` and `target`\n- Second line: `n` sorted integers\n\n**Output Format**\n- Print the 0-based index or `-1`.",
+    "constraints": "1 <= n <= 10^5",
+    "examples": [
+      { "input": "6 9\n-1 0 3 5 9 12", "output": "4", "explanation": "9 is at index 4." },
+      { "input": "6 2\n-1 0 3 5 9 12", "output": "-1", "explanation": "2 is absent." }
+    ],
+    "sampleTestCases": [
+      { "input": "6 9\n-1 0 3 5 9 12", "expectedOutput": "4" },
+      { "input": "6 2\n-1 0 3 5 9 12", "expectedOutput": "-1" }
+    ],
+    "hiddenTestCases": [
+      { "input": "1 5\n5", "expectedOutput": "0" },
+      { "input": "1 3\n5", "expectedOutput": "-1" },
+      { "input": "5 10\n1 3 5 7 10", "expectedOutput": "4" }
+    ],
+    "starterCode": {
+      "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\nint main() {\n    int n; long long target; cin >> n >> target;\n    vector<long long> a(n); for(int i=0;i<n;i++) cin >> a[i];\n    // Write your solution here\n    return 0;\n}\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt(); long target = sc.nextLong();\n        // Write your solution here\n    }\n}\n",
+      "python": "import sys\ndata = list(map(int, sys.stdin.read().split()))\n# Write your solution here\n",
+      "javascript": "const fs = require('fs');\nconst data = fs.readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\n// Write your solution here\n"
+    }
+  },
+  {
+    "title": "Merge Two Sorted Arrays",
+    "slug": "merge-two-sorted-arrays",
+    "dsaTopicSlug": "sorting",
+    "difficulty": "Easy",
+    "topicTags": ["Sorting", "Two Pointers"],
+    "description": "Given two non-decreasing sorted integer arrays of lengths `n` and `m`, merge them into a single sorted array in `O(n + m)` time.\n\n**Input Format**\n- First line: `n` and `m`\n- Second line: `n` integers (absent if `n == 0`)\n- Third line: `m` integers (absent if `m == 0`)\n\n**Output Format**\n- Space-separated merged sorted integers.",
+    "constraints": "0 <= n, m <= 10^5\nn + m >= 1",
+    "examples": [
+      { "input": "3 3\n1 3 5\n2 4 6", "output": "1 2 3 4 5 6", "explanation": "" },
+      { "input": "2 2\n1 1\n1 2", "output": "1 1 1 2", "explanation": "" }
+    ],
+    "sampleTestCases": [
+      { "input": "3 3\n1 3 5\n2 4 6", "expectedOutput": "1 2 3 4 5 6" },
+      { "input": "2 2\n1 1\n1 2", "expectedOutput": "1 1 1 2" }
+    ],
+    "hiddenTestCases": [
+      { "input": "0 3\n10 20 30", "expectedOutput": "10 20 30" },
+      { "input": "3 0\n-5 0 5", "expectedOutput": "-5 0 5" },
+      { "input": "4 3\n-10 -2 5 9\n-3 0 12", "expectedOutput": "-10 -3 -2 0 5 9 12" }
+    ],
+    "starterCode": {
+      "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\nint main() {\n    int n, m; cin >> n >> m;\n    // Write your solution here\n    return 0;\n}\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt(), m = sc.nextInt();\n        // Write your solution here\n    }\n}\n",
+      "python": "import sys\ndata = list(map(int, sys.stdin.read().split()))\n# Write your solution here\n",
+      "javascript": "const fs = require('fs');\nconst data = fs.readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\n// Write your solution here\n"
+    }
+  },
+  {
+    "title": "Climbing Stairs",
+    "slug": "climbing-stairs",
+    "dsaTopicSlug": "dynamic-programming",
+    "difficulty": "Easy",
+    "topicTags": ["Dynamic Programming", "Recursion"],
+    "description": "You are climbing a staircase with `n` steps. Each time you can climb either `1` or `2` steps. In how many distinct ways can you reach the top?\n\n**Input Format**\n- Single integer `n`\n\n**Output Format**\n- Number of distinct ways.",
+    "constraints": "1 <= n <= 45",
+    "examples": [
+      { "input": "2", "output": "2", "explanation": "1+1 or 2" },
+      { "input": "3", "output": "3", "explanation": "1+1+1, 1+2, 2+1" }
+    ],
+    "sampleTestCases": [
+      { "input": "2", "expectedOutput": "2" },
+      { "input": "3", "expectedOutput": "3" }
+    ],
+    "hiddenTestCases": [
+      { "input": "1", "expectedOutput": "1" },
+      { "input": "10", "expectedOutput": "89" },
+      { "input": "35", "expectedOutput": "14930352" }
+    ],
+    "starterCode": {
+      "cpp": "#include <iostream>\nusing namespace std;\nint main() {\n    int n; cin >> n;\n    // Write your solution here\n    return 0;\n}\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        // Write your solution here\n    }\n}\n",
+      "python": "n = int(input().strip())\n# Write your solution here\n",
+      "javascript": "const fs = require('fs');\nconst n = Number(fs.readFileSync(0, 'utf8').trim());\n// Write your solution here\n"
+    }
+  },
+  {
+    "title": "Best Time to Buy and Sell Stock",
+    "slug": "best-time-buy-sell-stock",
+    "dsaTopicSlug": "arrays",
+    "difficulty": "Easy",
+    "topicTags": ["Arrays", "Greedy"],
+    "description": "Given an array `prices` where `prices[i]` is the stock price on day `i`, find the maximum profit from choosing a single day to buy and a future day to sell. Print `0` if no profit is possible.\n\n**Input Format**\n- First line: `n`\n- Second line: `n` integers\n\n**Output Format**\n- Single integer: maximum profit.",
+    "constraints": "1 <= n <= 10^5\n0 <= prices[i] <= 10^5",
+    "examples": [
+      { "input": "6\n7 1 5 3 6 4", "output": "5", "explanation": "Buy at 1, sell at 6." },
+      { "input": "5\n7 6 4 3 1", "output": "0", "explanation": "Prices strictly decline." }
+    ],
+    "sampleTestCases": [
+      { "input": "6\n7 1 5 3 6 4", "expectedOutput": "5" },
+      { "input": "5\n7 6 4 3 1", "expectedOutput": "0" }
+    ],
+    "hiddenTestCases": [
+      { "input": "1\n10", "expectedOutput": "0" },
+      { "input": "4\n2 4 1 7", "expectedOutput": "6" },
+      { "input": "5\n3 3 3 3 3", "expectedOutput": "0" }
+    ],
+    "starterCode": {
+      "cpp": "#include <iostream>\nusing namespace std;\nint main() {\n    int n; cin >> n;\n    // Write your solution here\n    return 0;\n}\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        // Write your solution here\n    }\n}\n",
+      "python": "import sys\ndata = list(map(int, sys.stdin.read().split()))\n# Write your solution here\n",
+      "javascript": "const fs = require('fs');\nconst data = fs.readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\n// Write your solution here\n"
+    }
+  },
+  {
+    "title": "Valid Anagram",
+    "slug": "valid-anagram",
+    "dsaTopicSlug": "strings",
+    "difficulty": "Easy",
+    "topicTags": ["Strings", "Hash Map"],
+    "description": "Given two lowercase strings `s` and `t`, print `true` if `t` is an anagram of `s`, and `false` otherwise.\n\n**Input Format**\n- First line: string `s`\n- Second line: string `t`\n\n**Output Format**\n- Print `true` or `false`.",
+    "constraints": "1 <= |s|, |t| <= 5 * 10^4",
+    "examples": [
+      { "input": "anagram\nnagaram", "output": "true", "explanation": "" },
+      { "input": "rat\ncar", "output": "false", "explanation": "" }
+    ],
+    "sampleTestCases": [
+      { "input": "anagram\nnagaram", "expectedOutput": "true" },
+      { "input": "rat\ncar", "expectedOutput": "false" }
+    ],
+    "hiddenTestCases": [
+      { "input": "a\nab", "expectedOutput": "false" },
+      { "input": "listen\nsilent", "expectedOutput": "true" },
+      { "input": "aabb\nabab", "expectedOutput": "true" }
+    ],
+    "starterCode": {
+      "cpp": "#include <iostream>\nusing namespace std;\nint main() {\n    string s, t; cin >> s >> t;\n    // Write your solution here\n    return 0;\n}\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.next(), t = sc.next();\n        // Write your solution here\n    }\n}\n",
+      "python": "import sys\ns, t = sys.stdin.read().split()\n# Write your solution here\n",
+      "javascript": "const fs = require('fs');\nconst [s, t] = fs.readFileSync(0, 'utf8').trim().split(/\\s+/);\n// Write your solution here\n"
+    }
+  },
+  {
+    "title": "Maximum Subarray Sum (Kadane)",
+    "slug": "maximum-subarray-kadane",
+    "dsaTopicSlug": "arrays",
+    "difficulty": "Medium",
+    "topicTags": ["Arrays", "Dynamic Programming"],
+    "description": "Given an integer array `nums` of length `n`, find the contiguous subarray (containing at least one number) which has the largest sum and print its sum.\n\n**Input Format**\n- First line: `n`\n- Second line: `n` integers\n\n**Output Format**\n- Maximum contiguous subarray sum.",
+    "constraints": "1 <= n <= 10^5\n-10^4 <= nums[i] <= 10^4",
+    "examples": [
+      { "input": "9\n-2 1 -3 4 -1 2 1 -5 4", "output": "6", "explanation": "Subarray [4, -1, 2, 1] has sum 6." },
+      { "input": "4\n-5 -2 -9 -1", "output": "-1", "explanation": "All negative -> largest element." }
+    ],
+    "sampleTestCases": [
+      { "input": "9\n-2 1 -3 4 -1 2 1 -5 4", "expectedOutput": "6" },
+      { "input": "4\n-5 -2 -9 -1", "expectedOutput": "-1" }
+    ],
+    "hiddenTestCases": [
+      { "input": "1\n-7", "expectedOutput": "-7" },
+      { "input": "5\n5 4 -1 7 8", "expectedOutput": "23" },
+      { "input": "6\n1 -2 3 5 -1 2", "expectedOutput": "9" }
+    ],
+    "starterCode": {
+      "cpp": "#include <iostream>\nusing namespace std;\nint main() {\n    int n; cin >> n;\n    // Write your solution here\n    return 0;\n}\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        // Write your solution here\n    }\n}\n",
+      "python": "import sys\ndata = list(map(int, sys.stdin.read().split()))\n# Write your solution here\n",
+      "javascript": "const fs = require('fs');\nconst data = fs.readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\n// Write your solution here\n"
+    }
+  },
+  {
+    "title": "Longest Substring Without Repeating Characters",
+    "slug": "longest-substring-no-repeat",
+    "dsaTopicSlug": "strings",
+    "difficulty": "Medium",
+    "topicTags": ["Strings", "Sliding Window"],
+    "description": "Given a string `s` (without whitespace), find the length of the longest substring without repeating characters.\n\n**Input Format**\n- Single token string `s`\n\n**Output Format**\n- Integer length.",
+    "constraints": "1 <= |s| <= 10^5",
+    "examples": [
+      { "input": "abcabcbb", "output": "3", "explanation": "\"abc\" has length 3." },
+      { "input": "bbbbb", "output": "1", "explanation": "\"b\" has length 1." }
+    ],
+    "sampleTestCases": [
+      { "input": "abcabcbb", "expectedOutput": "3" },
+      { "input": "bbbbb", "expectedOutput": "1" }
+    ],
+    "hiddenTestCases": [
+      { "input": "pwwkew", "expectedOutput": "3" },
+      { "input": "dvdf", "expectedOutput": "3" },
+      { "input": "abcdefg", "expectedOutput": "7" }
+    ],
+    "starterCode": {
+      "cpp": "#include <iostream>\nusing namespace std;\nint main() {\n    string s; cin >> s;\n    // Write your solution here\n    return 0;\n}\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.next();\n        // Write your solution here\n    }\n}\n",
+      "python": "import sys\ns = sys.stdin.read().strip()\n# Write your solution here\n",
+      "javascript": "const fs = require('fs');\nconst s = fs.readFileSync(0, 'utf8').trim();\n// Write your solution here\n"
+    }
+  },
+  {
+    "title": "Search in Rotated Sorted Array",
+    "slug": "search-rotated-sorted-array",
+    "dsaTopicSlug": "searching",
+    "difficulty": "Medium",
+    "topicTags": ["Searching", "Binary Search"],
+    "description": "An ascending sorted array of `n` distinct integers was rotated at an unknown pivot. Given the rotated array and `target`, return its 0-based index in `O(log n)` time, or `-1` if not found.\n\n**Input Format**\n- First line: `n` and `target`\n- Second line: `n` space-separated integers\n\n**Output Format**\n- 0-based index or `-1`.",
+    "constraints": "1 <= n <= 10^5",
+    "examples": [
+      { "input": "7 0\n4 5 6 7 0 1 2", "output": "4", "explanation": "" },
+      { "input": "7 3\n4 5 6 7 0 1 2", "output": "-1", "explanation": "" }
+    ],
+    "sampleTestCases": [
+      { "input": "7 0\n4 5 6 7 0 1 2", "expectedOutput": "4" },
+      { "input": "7 3\n4 5 6 7 0 1 2", "expectedOutput": "-1" }
+    ],
+    "hiddenTestCases": [
+      { "input": "1 1\n1", "expectedOutput": "0" },
+      { "input": "2 1\n3 1", "expectedOutput": "1" },
+      { "input": "5 5\n5 1 2 3 4", "expectedOutput": "0" }
+    ],
+    "starterCode": {
+      "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\nint main() {\n    int n, target; cin >> n >> target;\n    // Write your solution here\n    return 0;\n}\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt(), target = sc.nextInt();\n        // Write your solution here\n    }\n}\n",
+      "python": "import sys\ndata = list(map(int, sys.stdin.read().split()))\n# Write your solution here\n",
+      "javascript": "const fs = require('fs');\nconst data = fs.readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\n// Write your solution here\n"
+    }
+  },
+  {
+    "title": "Merge Overlapping Intervals",
+    "slug": "merge-intervals",
+    "dsaTopicSlug": "sorting",
+    "difficulty": "Medium",
+    "topicTags": ["Sorting", "Intervals"],
+    "description": "Given `n` intervals `[start_i, end_i]`, merge all overlapping intervals and print the resulting disjoint intervals sorted by start time, one per line.\n\n**Input Format**\n- First line: `n`\n- Next `n` lines: `start end`\n\n**Output Format**\n- Each merged interval `start end` on its own line.",
+    "constraints": "1 <= n <= 10^5\n0 <= start <= end <= 10^9",
+    "examples": [
+      { "input": "4\n1 3\n2 6\n8 10\n15 18", "output": "1 6\n8 10\n15 18", "explanation": "[1,3] and [2,6] merge into [1,6]." },
+      { "input": "2\n1 4\n4 5", "output": "1 5", "explanation": "Touching endpoints merge." }
+    ],
+    "sampleTestCases": [
+      { "input": "4\n1 3\n2 6\n8 10\n15 18", "expectedOutput": "1 6\n8 10\n15 18" },
+      { "input": "2\n1 4\n4 5", "expectedOutput": "1 5" }
+    ],
+    "hiddenTestCases": [
+      { "input": "3\n6 8\n1 9\n2 4", "expectedOutput": "1 9" },
+      { "input": "1\n5 5", "expectedOutput": "5 5" },
+      { "input": "4\n10 12\n1 2\n3 5\n4 11", "expectedOutput": "1 2\n3 12" }
+    ],
+    "starterCode": {
+      "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\nint main() {\n    int n; cin >> n;\n    // Write your solution here\n    return 0;\n}\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        // Write your solution here\n    }\n}\n",
+      "python": "import sys\ndata = list(map(int, sys.stdin.read().split()))\n# Write your solution here\n",
+      "javascript": "const fs = require('fs');\nconst data = fs.readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\n// Write your solution here\n"
+    }
+  },
+  {
+    "title": "Product of Array Except Self",
+    "slug": "product-except-self",
+    "dsaTopicSlug": "arrays",
+    "difficulty": "Medium",
+    "topicTags": ["Arrays", "Prefix Sum"],
+    "description": "Given an integer array `nums` of length `n`, return an array `ans` such that `ans[i]` equals the product of all elements except `nums[i]`, computed in `O(n)` time without using division.\n\n**Input Format**\n- First line: `n`\n- Second line: `n` integers\n\n**Output Format**\n- `n` space-separated integers.",
+    "constraints": "2 <= n <= 10^5\n-30 <= nums[i] <= 30\nAnswers fit in 64-bit signed integer.",
+    "examples": [
+      { "input": "4\n1 2 3 4", "output": "24 12 8 6", "explanation": "" },
+      { "input": "5\n-1 1 0 -3 3", "output": "0 0 9 0 0", "explanation": "" }
+    ],
+    "sampleTestCases": [
+      { "input": "4\n1 2 3 4", "expectedOutput": "24 12 8 6" },
+      { "input": "5\n-1 1 0 -3 3", "expectedOutput": "0 0 9 0 0" }
+    ],
+    "hiddenTestCases": [
+      { "input": "2\n0 0", "expectedOutput": "0 0" },
+      { "input": "3\n2 3 5", "expectedOutput": "15 10 6" },
+      { "input": "4\n-2 -3 4 -1", "expectedOutput": "12 8 -6 24" }
+    ],
+    "starterCode": {
+      "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\nint main() {\n    int n; cin >> n;\n    // Write your solution here\n    return 0;\n}\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        // Write your solution here\n    }\n}\n",
+      "python": "import sys\ndata = list(map(int, sys.stdin.read().split()))\n# Write your solution here\n",
+      "javascript": "const fs = require('fs');\nconst data = fs.readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\n// Write your solution here\n"
+    }
+  },
+  {
+    "title": "Subarray Sum Equals K",
+    "slug": "subarray-sum-equals-k",
+    "dsaTopicSlug": "arrays",
+    "difficulty": "Medium",
+    "topicTags": ["Arrays", "Hash Map", "Prefix Sum"],
+    "description": "Given an integer array `nums` of length `n` and an integer `k`, print the total number of non-empty continuous subarrays whose sum equals `k`.\n\n**Input Format**\n- First line: `n` and `k`\n- Second line: `n` integers\n\n**Output Format**\n- Count of subarrays.",
+    "constraints": "1 <= n <= 10^5\n-10^4 <= nums[i] <= 10^4",
+    "examples": [
+      { "input": "3 2\n1 1 1", "output": "2", "explanation": "[1,1] at indices 0..1 and 1..2." },
+      { "input": "3 3\n1 2 3", "output": "2", "explanation": "[1,2] and [3]." }
+    ],
+    "sampleTestCases": [
+      { "input": "3 2\n1 1 1", "expectedOutput": "2" },
+      { "input": "3 3\n1 2 3", "expectedOutput": "2" }
+    ],
+    "hiddenTestCases": [
+      { "input": "4 0\n0 0 0 0", "expectedOutput": "10" },
+      { "input": "5 5\n1 -1 5 -2 2", "expectedOutput": "4" },
+      { "input": "1 3\n2", "expectedOutput": "0" }
+    ],
+    "starterCode": {
+      "cpp": "#include <iostream>\n#include <unordered_map>\nusing namespace std;\nint main() {\n    int n; long long k; cin >> n >> k;\n    // Write your solution here\n    return 0;\n}\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt(); long k = sc.nextLong();\n        // Write your solution here\n    }\n}\n",
+      "python": "import sys\ndata = list(map(int, sys.stdin.read().split()))\n# Write your solution here\n",
+      "javascript": "const fs = require('fs');\nconst data = fs.readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\n// Write your solution here\n"
+    }
+  },
+  {
+    "title": "Container With Most Water",
+    "slug": "container-with-most-water",
+    "dsaTopicSlug": "arrays",
+    "difficulty": "Medium",
+    "topicTags": ["Arrays", "Two Pointers", "Greedy"],
+    "description": "Given `n` vertical lines at coordinates `i` with height `h[i]`, find two lines that together with the x-axis form a container holding the most water.\n\n**Input Format**\n- First line: `n`\n- Second line: `n` non-negative integers `h[0..n-1]`\n\n**Output Format**\n- Maximum water area.",
+    "constraints": "2 <= n <= 10^5\n0 <= h[i] <= 10^4",
+    "examples": [
+      { "input": "9\n1 8 6 2 5 4 8 3 7", "output": "49", "explanation": "min(8,7) * (8 - 1) = 49." },
+      { "input": "2\n1 1", "output": "1", "explanation": "" }
+    ],
+    "sampleTestCases": [
+      { "input": "9\n1 8 6 2 5 4 8 3 7", "expectedOutput": "49" },
+      { "input": "2\n1 1", "expectedOutput": "1" }
+    ],
+    "hiddenTestCases": [
+      { "input": "5\n4 3 2 1 4", "expectedOutput": "16" },
+      { "input": "3\n1 2 1", "expectedOutput": "2" },
+      { "input": "4\n0 10 0 10", "expectedOutput": "20" }
+    ],
+    "starterCode": {
+      "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\nint main() {\n    int n; cin >> n;\n    // Write your solution here\n    return 0;\n}\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        // Write your solution here\n    }\n}\n",
+      "python": "import sys\ndata = list(map(int, sys.stdin.read().split()))\n# Write your solution here\n",
+      "javascript": "const fs = require('fs');\nconst data = fs.readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\n// Write your solution here\n"
+    }
+  },
+  {
+    "title": "Daily Temperatures",
+    "slug": "daily-temperatures",
+    "dsaTopicSlug": "stacks",
+    "difficulty": "Medium",
+    "topicTags": ["Stacks", "Monotonic Stack"],
+    "description": "Given an array of daily temperatures `T` of length `n`, for each day `i` find how many days you have to wait until a warmer temperature. Print `0` if no future day is warmer.\n\n**Input Format**\n- First line: `n`\n- Second line: `n` integers\n\n**Output Format**\n- `n` space-separated integers.",
+    "constraints": "1 <= n <= 10^5\n30 <= T[i] <= 100",
+    "examples": [
+      { "input": "8\n73 74 75 71 69 72 76 73", "output": "1 1 4 2 1 1 0 0", "explanation": "" },
+      { "input": "4\n30 40 50 60", "output": "1 1 1 0", "explanation": "" }
+    ],
+    "sampleTestCases": [
+      { "input": "8\n73 74 75 71 69 72 76 73", "expectedOutput": "1 1 4 2 1 1 0 0" },
+      { "input": "4\n30 40 50 60", "expectedOutput": "1 1 1 0" }
+    ],
+    "hiddenTestCases": [
+      { "input": "3\n60 50 40", "expectedOutput": "0 0 0" },
+      { "input": "1\n75", "expectedOutput": "0" },
+      { "input": "5\n55 55 55 56 50", "expectedOutput": "3 2 1 0 0" }
+    ],
+    "starterCode": {
+      "cpp": "#include <iostream>\n#include <vector>\n#include <stack>\nusing namespace std;\nint main() {\n    int n; cin >> n;\n    // Write your solution here\n    return 0;\n}\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        // Write your solution here\n    }\n}\n",
+      "python": "import sys\ndata = list(map(int, sys.stdin.read().split()))\n# Write your solution here\n",
+      "javascript": "const fs = require('fs');\nconst data = fs.readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\n// Write your solution here\n"
+    }
+  },
+  {
+    "title": "K-th Largest Element in an Array",
+    "slug": "kth-largest-element",
+    "dsaTopicSlug": "queues",
+    "difficulty": "Medium",
+    "topicTags": ["Queues", "Sorting", "Heap"],
+    "description": "Given an integer array `nums` of length `n` and an integer `k`, print the `k`-th largest element in sorted order (not distinct).\n\n**Input Format**\n- First line: `n` and `k`\n- Second line: `n` integers\n\n**Output Format**\n- The `k`-th largest integer.",
+    "constraints": "1 <= k <= n <= 10^5",
+    "examples": [
+      { "input": "6 2\n3 2 1 5 6 4", "output": "5", "explanation": "Sorted descending: 6, 5, 4, 3, 2, 1 -> 2nd is 5." },
+      { "input": "9 4\n3 2 3 1 2 4 5 5 6", "output": "4", "explanation": "" }
+    ],
+    "sampleTestCases": [
+      { "input": "6 2\n3 2 1 5 6 4", "expectedOutput": "5" },
+      { "input": "9 4\n3 2 3 1 2 4 5 5 6", "expectedOutput": "4" }
+    ],
+    "hiddenTestCases": [
+      { "input": "1 1\n99", "expectedOutput": "99" },
+      { "input": "5 5\n-1 -5 0 2 1", "expectedOutput": "-5" },
+      { "input": "4 1\n10 10 9 8", "expectedOutput": "10" }
+    ],
+    "starterCode": {
+      "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\nint main() {\n    int n, k; cin >> n >> k;\n    // Write your solution here\n    return 0;\n}\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt(), k = sc.nextInt();\n        // Write your solution here\n    }\n}\n",
+      "python": "import sys\ndata = list(map(int, sys.stdin.read().split()))\n# Write your solution here\n",
+      "javascript": "const fs = require('fs');\nconst data = fs.readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\n// Write your solution here\n"
+    }
+  },
+  {
+    "title": "Coin Change (Minimum Coins)",
+    "slug": "coin-change-min-coins",
+    "dsaTopicSlug": "dynamic-programming",
+    "difficulty": "Medium",
+    "topicTags": ["Dynamic Programming", "BFS"],
+    "description": "Given `n` coin denominations and a target `amount`, determine the minimum number of coins needed to make up `amount`. Assume infinite supply of each coin. Print `-1` if impossible.\n\n**Input Format**\n- First line: `n` and `amount`\n- Second line: `n` coin integers\n\n**Output Format**\n- Minimum coin count or `-1`.",
+    "constraints": "1 <= n <= 20\n0 <= amount <= 10^4",
+    "examples": [
+      { "input": "3 11\n1 2 5", "output": "3", "explanation": "11 = 5 + 5 + 1" },
+      { "input": "1 3\n2", "output": "-1", "explanation": "Cannot form 3 with coin 2." }
+    ],
+    "sampleTestCases": [
+      { "input": "3 11\n1 2 5", "expectedOutput": "3" },
+      { "input": "1 3\n2", "expectedOutput": "-1" }
+    ],
+    "hiddenTestCases": [
+      { "input": "2 0\n1 5", "expectedOutput": "0" },
+      { "input": "4 6\n1 3 4 5", "expectedOutput": "2" },
+      { "input": "4 6249\n186 419 83 408", "expectedOutput": "20" }
+    ],
+    "starterCode": {
+      "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\nint main() {\n    int n, amount; cin >> n >> amount;\n    // Write your solution here\n    return 0;\n}\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt(), amount = sc.nextInt();\n        // Write your solution here\n    }\n}\n",
+      "python": "import sys\ndata = list(map(int, sys.stdin.read().split()))\n# Write your solution here\n",
+      "javascript": "const fs = require('fs');\nconst data = fs.readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\n// Write your solution here\n"
+    }
+  },
+  {
+    "title": "House Robber",
+    "slug": "house-robber",
+    "dsaTopicSlug": "dynamic-programming",
+    "difficulty": "Medium",
+    "topicTags": ["Dynamic Programming"],
+    "description": "Given `n` houses along a street where house `i` contains `nums[i]` cash, you cannot rob two adjacent houses. Print the maximum cash you can rob.\n\n**Input Format**\n- First line: `n`\n- Second line: `n` non-negative integers\n\n**Output Format**\n- Maximum sum.",
+    "constraints": "1 <= n <= 10^5\n0 <= nums[i] <= 10^4",
+    "examples": [
+      { "input": "4\n1 2 3 1", "output": "4", "explanation": "1 + 3 = 4" },
+      { "input": "5\n2 7 9 3 1", "output": "12", "explanation": "2 + 9 + 1 = 12" }
+    ],
+    "sampleTestCases": [
+      { "input": "4\n1 2 3 1", "expectedOutput": "4" },
+      { "input": "5\n2 7 9 3 1", "expectedOutput": "12" }
+    ],
+    "hiddenTestCases": [
+      { "input": "1\n10", "expectedOutput": "10" },
+      { "input": "4\n2 1 1 2", "expectedOutput": "4" },
+      { "input": "6\n5 5 10 100 10 5", "expectedOutput": "110" }
+    ],
+    "starterCode": {
+      "cpp": "#include <iostream>\nusing namespace std;\nint main() {\n    int n; cin >> n;\n    // Write your solution here\n    return 0;\n}\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        // Write your solution here\n    }\n}\n",
+      "python": "import sys\ndata = list(map(int, sys.stdin.read().split()))\n# Write your solution here\n",
+      "javascript": "const fs = require('fs');\nconst data = fs.readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\n// Write your solution here\n"
+    }
+  },
+  {
+    "title": "Number of Islands",
+    "slug": "number-of-islands",
+    "dsaTopicSlug": "graphs",
+    "difficulty": "Medium",
+    "topicTags": ["Graphs", "BFS", "DFS"],
+    "description": "Given an `r x c` grid of `'1'` (land) and `'0'` (water), count the number of islands (connected horizontally or vertically).\n\n**Input Format**\n- First line: `r` and `c`\n- Next `r` lines: string of `c` characters (`0` or `1`)\n\n**Output Format**\n- Integer count of islands.",
+    "constraints": "1 <= r, c <= 300",
+    "examples": [
+      { "input": "4 5\n11110\n11010\n11000\n00000", "output": "1", "explanation": "One connected landmass." },
+      { "input": "4 5\n11000\n11000\n00100\n00011", "output": "3", "explanation": "Three separate islands." }
+    ],
+    "sampleTestCases": [
+      { "input": "4 5\n11110\n11010\n11000\n00000", "expectedOutput": "1" },
+      { "input": "4 5\n11000\n11000\n00100\n00011", "expectedOutput": "3" }
+    ],
+    "hiddenTestCases": [
+      { "input": "1 1\n0", "expectedOutput": "0" },
+      { "input": "2 2\n10\n01", "expectedOutput": "2" },
+      { "input": "3 3\n111\n010\n111", "expectedOutput": "1" }
+    ],
+    "starterCode": {
+      "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\nint main() {\n    int r, c; cin >> r >> c;\n    // Write your solution here\n    return 0;\n}\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int r = sc.nextInt(), c = sc.nextInt();\n        // Write your solution here\n    }\n}\n",
+      "python": "import sys\nlines = sys.stdin.read().strip().split()\n# Write your solution here\n",
+      "javascript": "const fs = require('fs');\nconst tokens = fs.readFileSync(0, 'utf8').trim().split(/\\s+/);\n// Write your solution here\n"
+    }
+  },
+  {
+    "title": "Trapping Rain Water",
+    "slug": "trapping-rain-water",
+    "dsaTopicSlug": "arrays",
+    "difficulty": "Hard",
+    "topicTags": ["Arrays", "Two Pointers", "Stacks"],
+    "description": "Given `n` non-negative integers representing an elevation map where the width of each bar is `1`, compute how much water it can trap after raining.\n\n**Input Format**\n- First line: `n`\n- Second line: `n` non-negative integers\n\n**Output Format**\n- Total units of trapped rainwater.",
+    "constraints": "1 <= n <= 10^5\n0 <= height[i] <= 10^5",
+    "examples": [
+      { "input": "12\n0 1 0 2 1 0 1 3 2 1 2 1", "output": "6", "explanation": "" },
+      { "input": "6\n4 2 0 3 2 5", "output": "9", "explanation": "" }
+    ],
+    "sampleTestCases": [
+      { "input": "12\n0 1 0 2 1 0 1 3 2 1 2 1", "expectedOutput": "6" },
+      { "input": "6\n4 2 0 3 2 5", "expectedOutput": "9" }
+    ],
+    "hiddenTestCases": [
+      { "input": "3\n3 0 2", "expectedOutput": "2" },
+      { "input": "4\n1 2 3 4", "expectedOutput": "0" },
+      { "input": "5\n5 0 0 0 5", "expectedOutput": "15" }
+    ],
+    "starterCode": {
+      "cpp": "#include <iostream>\nusing namespace std;\nint main() {\n    int n; cin >> n;\n    // Write your solution here\n    return 0;\n}\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        // Write your solution here\n    }\n}\n",
+      "python": "import sys\ndata = list(map(int, sys.stdin.read().split()))\n# Write your solution here\n",
+      "javascript": "const fs = require('fs');\nconst data = fs.readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\n// Write your solution here\n"
+    }
+  },
+  {
+    "title": "Longest Increasing Subsequence",
+    "slug": "longest-increasing-subsequence",
+    "dsaTopicSlug": "dynamic-programming",
+    "difficulty": "Hard",
+    "topicTags": ["Dynamic Programming", "Binary Search"],
+    "description": "Given an integer array `nums` of length `n`, return the length of the longest strictly increasing subsequence in `O(n log n)` time.\n\n**Input Format**\n- First line: `n`\n- Second line: `n` integers\n\n**Output Format**\n- Integer length of LIS.",
+    "constraints": "1 <= n <= 10^5\n-10^9 <= nums[i] <= 10^9",
+    "examples": [
+      { "input": "8\n10 9 2 5 3 7 101 18", "output": "4", "explanation": "[2, 3, 7, 101] has length 4." },
+      { "input": "6\n0 1 0 3 2 3", "output": "4", "explanation": "[0, 1, 2, 3]" }
+    ],
+    "sampleTestCases": [
+      { "input": "8\n10 9 2 5 3 7 101 18", "expectedOutput": "4" },
+      { "input": "6\n0 1 0 3 2 3", "expectedOutput": "4" }
+    ],
+    "hiddenTestCases": [
+      { "input": "5\n7 7 7 7 7", "expectedOutput": "1" },
+      { "input": "5\n5 4 3 2 1", "expectedOutput": "1" },
+      { "input": "7\n3 10 2 1 20 4 5", "expectedOutput": "3" }
+    ],
+    "starterCode": {
+      "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\nint main() {\n    int n; cin >> n;\n    // Write your solution here\n    return 0;\n}\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        // Write your solution here\n    }\n}\n",
+      "python": "import sys\ndata = list(map(int, sys.stdin.read().split()))\n# Write your solution here\n",
+      "javascript": "const fs = require('fs');\nconst data = fs.readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\n// Write your solution here\n"
+    }
+  },
+  {
+    "title": "Edit Distance",
+    "slug": "edit-distance",
+    "dsaTopicSlug": "dynamic-programming",
+    "difficulty": "Hard",
+    "topicTags": ["Dynamic Programming", "Strings"],
+    "description": "Given two strings `word1` and `word2`, return the minimum number of operations (insert, delete, or replace one character) required to convert `word1` to `word2`.\n\n**Input Format**\n- First line: `word1`\n- Second line: `word2`\n\n**Output Format**\n- Minimum edit distance.",
+    "constraints": "0 <= |word1|, |word2| <= 500",
+    "examples": [
+      { "input": "horse\nros", "output": "3", "explanation": "horse -> rorse -> rose -> ros" },
+      { "input": "intention\nexecution", "output": "5", "explanation": "" }
+    ],
+    "sampleTestCases": [
+      { "input": "horse\nros", "expectedOutput": "3" },
+      { "input": "intention\nexecution", "expectedOutput": "5" }
+    ],
+    "hiddenTestCases": [
+      { "input": "abc\nabc", "expectedOutput": "0" },
+      { "input": "kitten\nsitting", "expectedOutput": "3" },
+      { "input": "algorithm\naltruistic", "expectedOutput": "6" }
+    ],
+    "starterCode": {
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\nint main() {\n    string a, b; getline(cin, a); getline(cin, b);\n    // Write your solution here\n    return 0;\n}\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String a = sc.nextLine(), b = sc.nextLine();\n        // Write your solution here\n    }\n}\n",
+      "python": "import sys\na, b = sys.stdin.read().splitlines()[:2]\n# Write your solution here\n",
+      "javascript": "const fs = require('fs');\nconst [a = '', b = ''] = fs.readFileSync(0, 'utf8').split(/\\r?\\n/);\n// Write your solution here\n"
+    }
+  },
+  {
+    "title": "Largest Rectangle in Histogram",
+    "slug": "largest-rectangle-histogram",
+    "dsaTopicSlug": "stacks",
+    "difficulty": "Hard",
+    "topicTags": ["Stacks", "Monotonic Stack"],
+    "description": "Given an array of integers `heights` representing the histogram's bar height where the width of each bar is `1`, find the area of the largest rectangle in the histogram.\n\n**Input Format**\n- First line: `n`\n- Second line: `n` heights\n\n**Output Format**\n- Maximum rectangular area.",
+    "constraints": "1 <= n <= 10^5\n0 <= heights[i] <= 10^4",
+    "examples": [
+      { "input": "6\n2 1 5 6 2 3", "output": "10", "explanation": "Bars 5 and 6 form 2 * 5 = 10." },
+      { "input": "2\n2 4", "output": "4", "explanation": "" }
+    ],
+    "sampleTestCases": [
+      { "input": "6\n2 1 5 6 2 3", "expectedOutput": "10" },
+      { "input": "2\n2 4", "expectedOutput": "4" }
+    ],
+    "hiddenTestCases": [
+      { "input": "1\n7", "expectedOutput": "7" },
+      { "input": "5\n1 2 3 4 5", "expectedOutput": "9" },
+      { "input": "4\n6 2 5 4", "expectedOutput": "8" }
+    ],
+    "starterCode": {
+      "cpp": "#include <iostream>\n#include <stack>\nusing namespace std;\nint main() {\n    int n; cin >> n;\n    // Write your solution here\n    return 0;\n}\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        // Write your solution here\n    }\n}\n",
+      "python": "import sys\ndata = list(map(int, sys.stdin.read().split()))\n# Write your solution here\n",
+      "javascript": "const fs = require('fs');\nconst data = fs.readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\n// Write your solution here\n"
+    }
+  },
+  {
+    "title": "Sliding Window Maximum",
+    "slug": "sliding-window-maximum",
+    "dsaTopicSlug": "queues",
+    "difficulty": "Hard",
+    "topicTags": ["Queues", "Sliding Window", "Deque"],
+    "description": "Given an array `nums` of `n` integers and a sliding window of size `k` moving left to right by 1 position, output the maximum value in each window in `O(n)` time.\n\n**Input Format**\n- First line: `n` and `k`\n- Second line: `n` integers\n\n**Output Format**\n- `n - k + 1` space-separated maximums.",
+    "constraints": "1 <= k <= n <= 10^5",
+    "examples": [
+      { "input": "8 3\n1 3 -1 -3 5 3 6 7", "output": "3 3 5 5 6 7", "explanation": "" },
+      { "input": "1 1\n1", "output": "1", "explanation": "" }
+    ],
+    "sampleTestCases": [
+      { "input": "8 3\n1 3 -1 -3 5 3 6 7", "expectedOutput": "3 3 5 5 6 7" },
+      { "input": "1 1\n1", "expectedOutput": "1" }
+    ],
+    "hiddenTestCases": [
+      { "input": "5 5\n9 3 7 1 4", "expectedOutput": "9" },
+      { "input": "5 2\n5 4 3 2 1", "expectedOutput": "5 4 3 2" },
+      { "input": "6 3\n-7 -8 7 5 7 1", "expectedOutput": "7 7 7 7" }
+    ],
+    "starterCode": {
+      "cpp": "#include <iostream>\n#include <deque>\nusing namespace std;\nint main() {\n    int n, k; cin >> n >> k;\n    // Write your solution here\n    return 0;\n}\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt(), k = sc.nextInt();\n        // Write your solution here\n    }\n}\n",
+      "python": "import sys\ndata = list(map(int, sys.stdin.read().split()))\n# Write your solution here\n",
+      "javascript": "const fs = require('fs');\nconst data = fs.readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\n// Write your solution here\n"
+    }
+  },
+  {
+    "title": "Course Schedule Dependency Check",
+    "slug": "course-schedule-topological",
+    "dsaTopicSlug": "graphs",
+    "difficulty": "Hard",
+    "topicTags": ["Graphs", "Topological Sort"],
+    "description": "There are `V` courses labeled `0..V-1` and `E` prerequisite pairs `u v` meaning you must take `v` before `u`. Determine whether it is possible to finish all courses (i.e., the dependency graph has no cycle).\n\n**Input Format**\n- First line: `V` and `E`\n- Next `E` lines: `u v`\n\n**Output Format**\n- Print `YES` if all courses can be completed, else `NO`.",
+    "constraints": "1 <= V <= 10^5\n0 <= E <= 10^5",
+    "examples": [
+      { "input": "2 1\n1 0", "output": "YES", "explanation": "Take course 0 then 1." },
+      { "input": "2 2\n1 0\n0 1", "output": "NO", "explanation": "Cycle 0 <-> 1." }
+    ],
+    "sampleTestCases": [
+      { "input": "2 1\n1 0", "expectedOutput": "YES" },
+      { "input": "2 2\n1 0\n0 1", "expectedOutput": "NO" }
+    ],
+    "hiddenTestCases": [
+      { "input": "4 3\n1 0\n2 1\n3 2", "expectedOutput": "YES" },
+      { "input": "4 4\n1 0\n2 1\n3 2\n1 3", "expectedOutput": "NO" },
+      { "input": "3 0", "expectedOutput": "YES" }
+    ],
+    "starterCode": {
+      "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\nint main() {\n    int V, E; cin >> V >> E;\n    // Write your solution here\n    return 0;\n}\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int V = sc.nextInt(), E = sc.nextInt();\n        // Write your solution here\n    }\n}\n",
+      "python": "import sys\ndata = list(map(int, sys.stdin.read().split()))\n# Write your solution here\n",
+      "javascript": "const fs = require('fs');\nconst data = fs.readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\n// Write your solution here\n"
+    }
+  },
+  {
+    "title": "Shortest Path in Weighted Graph (Dijkstra)",
+    "slug": "shortest-path-dijkstra",
+    "dsaTopicSlug": "graphs",
+    "difficulty": "Hard",
+    "topicTags": ["Graphs", "Dijkstra", "Heap"],
+    "description": "Given a weighted directed graph with `n` vertices (`1..n`) and `m` edges `(u, v, w)` with `w >= 0`, compute the shortest path distance from vertex `1` to every vertex `1..n`. Print `-1` for unreachable vertices.\n\n**Input Format**\n- First line: `n` and `m`\n- Next `m` lines: `u v w`\n\n**Output Format**\n- `n` space-separated distances from vertex `1`.",
+    "constraints": "1 <= n <= 10^4\n0 <= m <= 5 * 10^4\n0 <= w <= 10^6",
+    "examples": [
+      { "input": "4 4\n1 2 2\n1 3 5\n2 3 1\n3 4 3", "output": "0 2 3 6", "explanation": "1->2 (2), 1->2->3 (3), 1->2->3->4 (6)" },
+      { "input": "3 1\n1 2 4", "output": "0 4 -1", "explanation": "Node 3 unreachable." }
+    ],
+    "sampleTestCases": [
+      { "input": "4 4\n1 2 2\n1 3 5\n2 3 1\n3 4 3", "expectedOutput": "0 2 3 6" },
+      { "input": "3 1\n1 2 4", "expectedOutput": "0 4 -1" }
+    ],
+    "hiddenTestCases": [
+      { "input": "1 0", "expectedOutput": "0" },
+      { "input": "5 6\n1 2 10\n1 3 3\n3 2 4\n2 4 2\n3 4 8\n4 5 5", "expectedOutput": "0 7 3 9 14" },
+      { "input": "3 2\n2 3 5\n3 1 1", "expectedOutput": "0 -1 -1" }
+    ],
+    "starterCode": {
+      "cpp": "#include <iostream>\n#include <vector>\n#include <queue>\nusing namespace std;\nint main() {\n    int n, m; cin >> n >> m;\n    // Write your solution here\n    return 0;\n}\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt(), m = sc.nextInt();\n        // Write your solution here\n    }\n}\n",
+      "python": "import sys\ndata = list(map(int, sys.stdin.read().split()))\n# Write your solution here\n",
+      "javascript": "const fs = require('fs');\nconst data = fs.readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\n// Write your solution here\n"
+    }
+  },
+  {
+    "title": "Median of Two Sorted Arrays",
+    "slug": "median-of-two-sorted-arrays",
+    "dsaTopicSlug": "searching",
+    "difficulty": "Hard",
+    "topicTags": ["Searching", "Binary Search", "Arrays"],
+    "description": "Given two sorted integer arrays of lengths `n` and `m`, compute the median of the combined sorted sequence in `O(log(min(n, m)))` time.\n\n**Input Format**\n- First line: `n` and `m`\n- Second line: `n` sorted integers (absent if `n == 0`)\n- Third line: `m` sorted integers (absent if `m == 0`)\n\n**Output Format**\n- Print the median (without trailing `.0` if exact integer, e.g. `2` or `2.5`).",
+    "constraints": "0 <= n, m <= 10^5\nn + m >= 1",
+    "examples": [
+      { "input": "2 1\n1 3\n2", "output": "2", "explanation": "Merged [1,2,3] -> median 2." },
+      { "input": "2 2\n1 2\n3 4", "output": "2.5", "explanation": "(2+3)/2 = 2.5" }
+    ],
+    "sampleTestCases": [
+      { "input": "2 1\n1 3\n2", "expectedOutput": "2" },
+      { "input": "2 2\n1 2\n3 4", "expectedOutput": "2.5" }
+    ],
+    "hiddenTestCases": [
+      { "input": "0 2\n2 3", "expectedOutput": "2.5" },
+      { "input": "3 0\n1 5 9", "expectedOutput": "5" },
+      { "input": "4 3\n1 4 7 10\n2 3 8", "expectedOutput": "4" }
+    ],
+    "starterCode": {
+      "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\nint main() {\n    int n, m; cin >> n >> m;\n    // Write your solution here\n    return 0;\n}\n",
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt(), m = sc.nextInt();\n        // Write your solution here\n    }\n}\n",
+      "python": "import sys\ndata = list(map(int, sys.stdin.read().split()))\n# Write your solution here\n",
+      "javascript": "const fs = require('fs');\nconst data = fs.readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\n// Write your solution here\n"
+    }
+  }
+]

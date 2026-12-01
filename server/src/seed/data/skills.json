@@ -1,0 +1,160 @@
+[
+  {
+    "name": "C++ & STL Problem Solving",
+    "slug": "cpp-stl",
+    "category": "Programming",
+    "description": "Modern C++ syntax, vectors, maps, sets, priority queues, and memory-safe coding for competitive programming.",
+    "level": "Beginner",
+    "relatedRoadmapSlug": "programming-fundamentals",
+    "recommendedActivities": ["Solve 10 Easy problems in C++", "Practice STL sort with custom lambda comparators"],
+    "resources": [
+      { "title": "cppreference – Containers", "url": "https://en.cppreference.com/w/cpp/container", "type": "doc" },
+      { "title": "GeeksforGeeks – C++ STL", "url": "https://www.geeksforgeeks.org/the-c-standard-template-library-stl/", "type": "article" }
+    ]
+  },
+  {
+    "name": "Java & Collections Framework",
+    "slug": "java-collections",
+    "category": "Programming",
+    "description": "Core Java OOP, ArrayList, HashMap, PriorityQueue, and clean stdin/stdout handling with Scanner/BufferedReader.",
+    "level": "Beginner",
+    "relatedRoadmapSlug": "programming-fundamentals",
+    "recommendedActivities": ["Implement two-sum using HashMap", "Review equals() and hashCode() contracts"],
+    "resources": [
+      { "title": "Oracle Java Collections Tutorial", "url": "https://docs.oracle.com/javase/tutorial/collections/", "type": "doc" }
+    ]
+  },
+  {
+    "name": "Python for Interviews & Scripting",
+    "slug": "python-scripting",
+    "category": "Programming",
+    "description": "Pythonic lists, dicts, sets, collections (deque, Counter), comprehensions, and clean algorithmic code.",
+    "level": "Beginner",
+    "relatedRoadmapSlug": "programming-fundamentals",
+    "recommendedActivities": ["Use collections.Counter on frequency problems", "Practice list/dict comprehensions"],
+    "resources": [
+      { "title": "Python Official Docs – Data Structures", "url": "https://docs.python.org/3/tutorial/datastructures.html", "type": "doc" }
+    ]
+  },
+  {
+    "name": "React.js & Modern Frontend",
+    "slug": "react-frontend",
+    "category": "Web Development",
+    "description": "Component architecture, hooks, state lifting, React Router, Axios API integration, and accessible forms.",
+    "level": "Intermediate",
+    "relatedRoadmapSlug": "web-development",
+    "recommendedActivities": ["Build a CRUD dashboard connected to REST APIs", "Write component tests with React Testing Library"],
+    "resources": [
+      { "title": "React Official Learn Guide", "url": "https://react.dev/learn", "type": "doc" }
+    ]
+  },
+  {
+    "name": "Node.js & Express REST APIs",
+    "slug": "node-express-apis",
+    "category": "Web Development",
+    "description": "Layered backend architecture, JWT auth, express-validator, rate limiting, and error handling middleware.",
+    "level": "Intermediate",
+    "relatedRoadmapSlug": "web-development",
+    "recommendedActivities": ["Design a REST API with RBAC and pagination", "Write integration tests with Supertest"],
+    "resources": [
+      { "title": "Express.js Official Guide", "url": "https://expressjs.com/en/guide/using-middleware.html", "type": "doc" }
+    ]
+  },
+  {
+    "name": "MongoDB & Mongoose Modeling",
+    "slug": "mongodb-mongoose",
+    "category": "Databases",
+    "description": "Document schema design, compound/text indexes, aggregation pipelines, and query optimization.",
+    "level": "Intermediate",
+    "relatedRoadmapSlug": "backend-development",
+    "recommendedActivities": ["Create text and unique compound indexes", "Practice $group and $match aggregation stages"],
+    "resources": [
+      { "title": "Mongoose Schema Guide", "url": "https://mongoosejs.com/docs/guide.html", "type": "doc" }
+    ]
+  },
+  {
+    "name": "SQL & Relational Database Design",
+    "slug": "sql-rdbms",
+    "category": "Databases",
+    "description": "Complex JOINs, window functions, BCNF normalization, ACID transactions, and B-Tree indexing.",
+    "level": "Intermediate",
+    "relatedRoadmapSlug": "backend-development",
+    "recommendedActivities": ["Write 10 JOIN & GROUP BY queries", "Review 1NF, 2NF, 3NF, BCNF with examples"],
+    "resources": [
+      { "title": "PostgreSQL SQL Tutorial", "url": "https://www.postgresql.org/docs/current/tutorial-sql.html", "type": "doc" }
+    ]
+  },
+  {
+    "name": "Operating Systems & Concurrency",
+    "slug": "operating-systems",
+    "category": "CS Fundamentals",
+    "description": "Processes vs threads, CPU scheduling, synchronization primitives, deadlocks, and virtual memory paging.",
+    "level": "Intermediate",
+    "relatedRoadmapSlug": "placement-preparation",
+    "recommendedActivities": ["Summarize deadlock prevention vs avoidance in Notes", "Compare mutex, semaphore, and condition variables"],
+    "resources": [
+      { "title": "GeeksforGeeks – Operating Systems", "url": "https://www.geeksforgeeks.org/operating-systems/", "type": "article" }
+    ]
+  },
+  {
+    "name": "Computer Networks & HTTP",
+    "slug": "computer-networks",
+    "category": "CS Fundamentals",
+    "description": "OSI/TCP-IP layers, DNS resolution, TCP 3-way handshake, congestion control, TLS/HTTPS, and HTTP caching.",
+    "level": "Intermediate",
+    "relatedRoadmapSlug": "placement-preparation",
+    "recommendedActivities": ["Trace what happens when you enter a URL in a browser", "Review TCP vs UDP trade-offs"],
+    "resources": [
+      { "title": "MDN – How the Web Works", "url": "https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/How_the_Web_works", "type": "article" }
+    ]
+  },
+  {
+    "name": "Git, GitHub & Docker",
+    "slug": "git-docker-devops",
+    "category": "Tools and DevOps",
+    "description": "Branching workflows, rebasing, pull requests, Dockerfiles, and Docker Compose multi-container setups.",
+    "level": "Beginner",
+    "relatedRoadmapSlug": "backend-development",
+    "recommendedActivities": ["Containerize a Node + MongoDB service with Docker Compose", "Practice clean commit messages and PR reviews"],
+    "resources": [
+      { "title": "Pro Git Book", "url": "https://git-scm.com/book/en/v2", "type": "doc" },
+      { "title": "Docker Docs", "url": "https://docs.docker.com/get-started/", "type": "doc" }
+    ]
+  },
+  {
+    "name": "Technical Communication & STAR Storytelling",
+    "slug": "soft-skills-star",
+    "category": "Soft Skills",
+    "description": "Articulating project architecture, trade-offs, teamwork conflicts, and leadership impact clearly in interviews.",
+    "level": "Beginner",
+    "relatedRoadmapSlug": "placement-preparation",
+    "recommendedActivities": ["Draft 5 STAR stories covering challenges and ownership", "Practice explaining your final-year project in 2 minutes"],
+    "resources": [
+      { "title": "Tech Interview Handbook – Behavioral Prep", "url": "https://www.techinterviewhandbook.org/behavioral-interview/", "type": "article" }
+    ]
+  },
+  {
+    "name": "Quantitative Aptitude & Logical Reasoning",
+    "slug": "quantitative-aptitude",
+    "category": "Aptitude",
+    "description": "Speed math, percentages, probability, combinatorics, ratios, and logical reasoning for online assessments.",
+    "level": "Beginner",
+    "relatedRoadmapSlug": "placement-preparation",
+    "recommendedActivities": ["Time yourself on 20 aptitude questions in 25 minutes", "Review permutation & combination formulas"],
+    "resources": [
+      { "title": "IndiaBIX Aptitude", "url": "https://www.indiabix.com/aptitude/questions-and-answers/", "type": "practice" }
+    ]
+  },
+  {
+    "name": "ATS Resume & Interview Readiness",
+    "slug": "placement-interview-prep",
+    "category": "Placement Preparation",
+    "description": "Resume formatting, quantified bullet crafting, mock interviews, and company-specific online test strategy.",
+    "level": "Intermediate",
+    "relatedRoadmapSlug": "placement-preparation",
+    "recommendedActivities": ["Upload your resume on Learnix Resume Analyzer and reach 80+ score", "Prepare 3 deep-dive questions on your projects"],
+    "resources": [
+      { "title": "Tech Interview Handbook – Resume Checklist", "url": "https://www.techinterviewhandbook.org/resume/", "type": "article" }
+    ]
+  }
+]

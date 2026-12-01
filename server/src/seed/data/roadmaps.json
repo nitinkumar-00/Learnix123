@@ -1,0 +1,297 @@
+[
+  {
+    "title": "Full-Stack Web Development (MERN)",
+    "slug": "web-development",
+    "description": "End-to-end roadmap from semantic HTML, modern CSS, and JavaScript to React, Node.js, Express, MongoDB, and cloud deployment.",
+    "category": "Web Development",
+    "level": "Beginner",
+    "estimatedWeeks": 12,
+    "targetRoles": ["Web Developer", "Software Engineer/SDE"],
+    "steps": [
+      {
+        "stepId": "web-html-css",
+        "order": 1,
+        "title": "HTML5, CSS3 & Responsive Design",
+        "description": "Master semantic markup, Flexbox, CSS Grid, forms, accessibility, and mobile-first responsive layouts.",
+        "estimatedHours": 14,
+        "topics": ["HTML", "CSS", "Flexbox", "Grid"],
+        "resources": [
+          { "title": "MDN – Learn Web Development", "url": "https://developer.mozilla.org/en-US/docs/Learn" },
+          { "title": "web.dev – Learn CSS", "url": "https://web.dev/learn/css" }
+        ]
+      },
+      {
+        "stepId": "web-js-core",
+        "order": 2,
+        "title": "Modern JavaScript (ES6+) & Async Programming",
+        "description": "Understand closures, prototypes, promises, async/await, Fetch API, and DOM manipulation.",
+        "estimatedHours": 18,
+        "topics": ["JavaScript", "DOM", "Async/Await"],
+        "resources": [
+          { "title": "javascript.info – The Modern JavaScript Tutorial", "url": "https://javascript.info/" },
+          { "title": "MDN – JavaScript Guide", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide" }
+        ]
+      },
+      {
+        "stepId": "web-react",
+        "order": 3,
+        "title": "React.js, Routing & State Management",
+        "description": "Build reusable components, custom hooks, React Router navigation, Context API, and Tailwind CSS interfaces.",
+        "estimatedHours": 22,
+        "topics": ["React", "Tailwind CSS", "React Router"],
+        "resources": [
+          { "title": "React Official Docs", "url": "https://react.dev/learn" },
+          { "title": "Tailwind CSS Docs", "url": "https://tailwindcss.com/docs" }
+        ]
+      },
+      {
+        "stepId": "web-node-express",
+        "order": 4,
+        "title": "Node.js, Express & RESTful APIs",
+        "description": "Design modular Express APIs, middleware, JWT authentication, input validation, and centralized error handling.",
+        "estimatedHours": 18,
+        "topics": ["Node.js", "Express", "JWT", "REST API"],
+        "resources": [
+          { "title": "Express.js Guide", "url": "https://expressjs.com/en/guide/routing.html" },
+          { "title": "Node.js Documentation", "url": "https://nodejs.org/en/docs" }
+        ]
+      },
+      {
+        "stepId": "web-mongodb-deploy",
+        "order": 5,
+        "title": "MongoDB, Mongoose & Production Deployment",
+        "description": "Model schemas with Mongoose indexes, secure uploads, write automated tests, and deploy full-stack apps.",
+        "estimatedHours": 16,
+        "topics": ["MongoDB", "Mongoose", "Testing", "Deployment"],
+        "resources": [
+          { "title": "Mongoose Official Docs", "url": "https://mongoosejs.com/docs/guide.html" },
+          { "title": "MongoDB University Free Courses", "url": "https://learn.mongodb.com/" }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Data Structures & Algorithms Mastery",
+    "slug": "dsa-mastery",
+    "description": "Structured DSA preparation path covering complexity analysis, linear structures, trees, graphs, and dynamic programming for coding interviews.",
+    "category": "DSA",
+    "level": "Intermediate",
+    "estimatedWeeks": 10,
+    "targetRoles": ["Software Engineer/SDE", "Data/Backend", "Web Developer"],
+    "steps": [
+      {
+        "stepId": "dsa-complexity",
+        "order": 1,
+        "title": "Time/Space Complexity & Arrays/Strings",
+        "description": "Analyze Big-O bounds and solve prefix sum, sliding window, and two-pointer array/string problems.",
+        "estimatedHours": 15,
+        "topics": ["Big-O", "Arrays", "Strings"],
+        "resources": [
+          { "title": "NeetCode Roadmap", "url": "https://neetcode.io/roadmap" },
+          { "title": "GeeksforGeeks – Analysis of Algorithms", "url": "https://www.geeksforgeeks.org/analysis-of-algorithms-set-1-asymptotic-analysis/" }
+        ]
+      },
+      {
+        "stepId": "dsa-search-sort",
+        "order": 2,
+        "title": "Binary Search, Sorting & Hashing",
+        "description": "Master merge/quick sort, custom comparators, hash maps, and binary search on monotonic answer spaces.",
+        "estimatedHours": 14,
+        "topics": ["Searching", "Sorting", "Hashing"],
+        "resources": [
+          { "title": "CP-Algorithms – Binary Search", "url": "https://cp-algorithms.com/num_methods/binary_search.html" }
+        ]
+      },
+      {
+        "stepId": "dsa-linear-ds",
+        "order": 3,
+        "title": "Linked Lists, Stacks, Queues & Heaps",
+        "description": "Implement fast/slow pointers, monotonic stacks/deques, and heap-based top-K solutions.",
+        "estimatedHours": 16,
+        "topics": ["Linked Lists", "Stacks", "Queues", "Heaps"],
+        "resources": [
+          { "title": "VisuAlgo – Data Structures", "url": "https://visualgo.net/en" }
+        ]
+      },
+      {
+        "stepId": "dsa-trees-graphs",
+        "order": 4,
+        "title": "Recursion, Trees & Graph Algorithms",
+        "description": "Solve backtracking problems, binary tree/BST traversals, BFS/DFS, topological sort, and Dijkstra.",
+        "estimatedHours": 22,
+        "topics": ["Recursion", "Trees", "Graphs"],
+        "resources": [
+          { "title": "CP-Algorithms – Graph Algorithms", "url": "https://cp-algorithms.com/graph/breadth-first-search.html" }
+        ]
+      },
+      {
+        "stepId": "dsa-dp",
+        "order": 5,
+        "title": "Dynamic Programming Patterns",
+        "description": "Master 1D DP, knapsack, LCS/edit distance, and state optimization techniques.",
+        "estimatedHours": 20,
+        "topics": ["Dynamic Programming", "Memoization", "Tabulation"],
+        "resources": [
+          { "title": "CP-Algorithms – Intro to DP", "url": "https://cp-algorithms.com/dynamic_programming/intro-to-dp.html" }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Programming Fundamentals",
+    "slug": "programming-fundamentals",
+    "description": "Build rock-solid coding fluency in C++, Java, or Python including control flow, OOP, memory model, and standard libraries.",
+    "category": "Programming",
+    "level": "Beginner",
+    "estimatedWeeks": 6,
+    "targetRoles": ["Software Engineer/SDE", "Web Developer", "Data/Backend"],
+    "steps": [
+      {
+        "stepId": "pf-syntax",
+        "order": 1,
+        "title": "Control Flow, Functions & Standard I/O",
+        "description": "Write clean stdin/stdout programs with loops, conditionals, modular functions, and edge-case handling.",
+        "estimatedHours": 10,
+        "topics": ["Loops", "Functions", "Stdin/Stdout"],
+        "resources": [
+          { "title": "Python Official Tutorial", "url": "https://docs.python.org/3/tutorial/" },
+          { "title": "cppreference – C++ Standard Library", "url": "https://en.cppreference.com/w/" }
+        ]
+      },
+      {
+        "stepId": "pf-oop",
+        "order": 2,
+        "title": "Object-Oriented Programming (OOP)",
+        "description": "Understand encapsulation, inheritance, polymorphism, abstraction, and SOLID design basics.",
+        "estimatedHours": 12,
+        "topics": ["OOP", "Classes", "SOLID"],
+        "resources": [
+          { "title": "GeeksforGeeks – OOP Concepts", "url": "https://www.geeksforgeeks.org/object-oriented-programming-oops-concept-in-java/" }
+        ]
+      },
+      {
+        "stepId": "pf-stl-collections",
+        "order": 3,
+        "title": "Standard Collections & Git Version Control",
+        "description": "Use C++ STL / Java Collections / Python built-ins efficiently and manage code with Git and GitHub.",
+        "estimatedHours": 12,
+        "topics": ["STL", "Collections", "Git"],
+        "resources": [
+          { "title": "Pro Git Book", "url": "https://git-scm.com/book/en/v2" }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Backend & Database Engineering",
+    "slug": "backend-development",
+    "description": "Design scalable backend services with SQL & NoSQL databases, caching, security, containerization, and system design basics.",
+    "category": "Backend",
+    "level": "Intermediate",
+    "estimatedWeeks": 9,
+    "targetRoles": ["Data/Backend", "Software Engineer/SDE"],
+    "steps": [
+      {
+        "stepId": "be-http-rest",
+        "order": 1,
+        "title": "HTTP Protocol, REST Design & Auth",
+        "description": "Status codes, idempotency, JWT/sessions, RBAC, rate limiting, and API security best practices.",
+        "estimatedHours": 12,
+        "topics": ["HTTP", "REST API", "Security"],
+        "resources": [
+          { "title": "MDN – HTTP Overview", "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview" }
+        ]
+      },
+      {
+        "stepId": "be-databases",
+        "order": 2,
+        "title": "Relational (SQL) & NoSQL (MongoDB) Databases",
+        "description": "Normalization, ACID transactions, indexing, query plans, aggregations, and schema design.",
+        "estimatedHours": 18,
+        "topics": ["SQL", "PostgreSQL", "MongoDB", "DBMS"],
+        "resources": [
+          { "title": "PostgreSQL Official Tutorial", "url": "https://www.postgresql.org/docs/current/tutorial.html" },
+          { "title": "MongoDB Documentation", "url": "https://www.mongodb.com/docs/manual/" }
+        ]
+      },
+      {
+        "stepId": "be-testing-docker",
+        "order": 3,
+        "title": "Automated Testing, Docker & Caching",
+        "description": "Write integration tests with Supertest, containerize services with Docker, and apply Redis caching patterns.",
+        "estimatedHours": 15,
+        "topics": ["Docker", "Testing", "Redis"],
+        "resources": [
+          { "title": "Docker Get Started", "url": "https://docs.docker.com/get-started/" }
+        ]
+      },
+      {
+        "stepId": "be-sysdesign",
+        "order": 4,
+        "title": "System Design & Scalability Foundations",
+        "description": "Load balancing, horizontal scaling, message queues, rate limiters, and CDN fundamentals.",
+        "estimatedHours": 14,
+        "topics": ["System Design", "Scaling", "Queues"],
+        "resources": [
+          { "title": "System Design Primer", "url": "https://github.com/donnemartin/system-design-primer" }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Placement & Career Preparation",
+    "slug": "placement-preparation",
+    "description": "Complete B.Tech campus placement toolkit covering aptitude, ATS resume crafting, CS core subjects, technical & HR interviews, and system design basics.",
+    "category": "Placement",
+    "level": "Intermediate",
+    "estimatedWeeks": 8,
+    "targetRoles": ["Software Engineer/SDE", "Web Developer", "Data/Backend"],
+    "steps": [
+      {
+        "stepId": "place-aptitude",
+        "order": 1,
+        "title": "Quantitative Aptitude & Logical Reasoning",
+        "description": "Practice probability, permutations, percentages, time-speed-distance, and logical puzzles for OA rounds.",
+        "estimatedHours": 14,
+        "topics": ["Aptitude", "Reasoning", "Probability"],
+        "resources": [
+          { "title": "IndiaBIX – Aptitude Practice", "url": "https://www.indiabix.com/" },
+          { "title": "GeeksforGeeks – Placement Puzzles", "url": "https://www.geeksforgeeks.org/puzzles/" }
+        ]
+      },
+      {
+        "stepId": "place-cs-core",
+        "order": 2,
+        "title": "CS Core: OS, DBMS, CN & OOP Revision",
+        "description": "Revise processes/threads, deadlocks, normalization, TCP/IP, HTTP, and OOP interview questions.",
+        "estimatedHours": 16,
+        "topics": ["Operating Systems", "DBMS", "Computer Networks", "OOP"],
+        "resources": [
+          { "title": "GeeksforGeeks – Last Minute Notes", "url": "https://www.geeksforgeeks.org/lmns-gq/" }
+        ]
+      },
+      {
+        "stepId": "place-resume",
+        "order": 3,
+        "title": "ATS Resume Building & Portfolio Polish",
+        "description": "Craft a crisp 1-page resume with quantified metrics, strong action verbs, and clean GitHub READMEs.",
+        "estimatedHours": 8,
+        "topics": ["Resume", "GitHub", "Projects"],
+        "resources": [
+          { "title": "Tech Interview Handbook – Resume Guide", "url": "https://www.techinterviewhandbook.org/resume/" }
+        ]
+      },
+      {
+        "stepId": "place-interviews",
+        "order": 4,
+        "title": "Technical, System Design Basics & HR Interviews",
+        "description": "Practice STAR behavioral stories, project deep-dives, live coding communication, and system design fundamentals.",
+        "estimatedHours": 14,
+        "topics": ["HR Interview", "Behavioral", "System Design"],
+        "resources": [
+          { "title": "Tech Interview Handbook", "url": "https://www.techinterviewhandbook.org/" }
+        ]
+      }
+    ]
+  }
+]
