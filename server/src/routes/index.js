@@ -14,8 +14,20 @@ const eventRoutes = require('./event.routes');
 const notificationRoutes = require('./notification.routes');
 const progressRoutes = require('./progress.routes');
 const adminRoutes = require('./admin.routes');
+const courseRoutes = require('./course.routes');
 
 const router = express.Router();
+
+router.get('/', (_req, res) => {
+  res.status(200).json({
+    success: true,
+    data: {
+      service: 'Learnix API v1',
+      health: '/api/v1/health',
+    },
+    message: 'Learnix API v1 is running',
+  });
+});
 
 router.get('/health', (_req, res) => {
   const db = getDbHealth();
@@ -46,5 +58,6 @@ router.use('/events', eventRoutes);
 router.use('/notifications', notificationRoutes);
 router.use('/progress', progressRoutes);
 router.use('/admin', adminRoutes);
+router.use('/courses', courseRoutes);
 
 module.exports = router;

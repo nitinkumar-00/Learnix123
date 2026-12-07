@@ -1,0 +1,185 @@
+[
+  {
+    "slug": "striver-a2z-dsa",
+    "section": "dsa",
+    "order": 1,
+    "category": "Complete DSA Curriculum",
+    "title": "Striver's A2Z DSA Course (Full Video Playlist)",
+    "instructor": "Raj Vikramaditya (take U forward)",
+    "durationLabel": "450+ Lectures • Basics to DP & Graphs",
+    "videoUrl": "https://www.youtube.com/watch?v=EAR7De6Goz4&list=PLgUwDviBIf0oF6QL8m22w1hIDC1vJ_BHz",
+    "summary": "Complete pattern-first DSA playlist embedded right alongside Learnix topic notes and practice problems. Watch the video lecture, read the dry run, and solve the linked problems immediately.",
+    "guideContent": "# How to Use Striver's A2Z Playlist Effectively\n\nInstead of memorizing solutions problem-by-problem, follow the **Understand -> Dry Run -> Implement -> Re-solve** loop:\n\n1. **Learn the Intuition First:** Watch the concept lecture and trace the brute-force approach before touching the optimal trick.\n2. **Analyze Time & Space Transitions:** Notice *why* brute-force `O(N^2)` drops to `O(N log N)` or `O(N)` (e.g., Sorting, Prefix Sum, Hashing, Two Pointers, Sliding Window, Monotonic Stack).\n3. **Write Code From Scratch:** Never copy-paste — switch to Learnix's built-in Monaco editor (`Coding Practice`) and pass all hidden test cases.\n4. **Spaced Revision:** Revisit marked medium/hard problems after 3 days and 10 days.\n\n> Tip: You can swap this playlist link anytime using **Set Custom Playlist Link** if you want to embed your own custom Striver or DSA playlist URL.",
+    "keyQuestions": [
+      {
+        "question": "How many DSA problems should I realistically solve before placement season?",
+        "answer": "Quality beats quantity. Mastering 180–250 well-chosen problems covering all core patterns (Arrays, Binary Search, Recursion, Trees, Graphs, DP, Heaps) prepares you far better than blindly submitting 800 problems.",
+        "tag": "Strategy"
+      },
+      {
+        "question": "What order should I follow if placements are 2 months away?",
+        "answer": "Prioritize Arrays & Hashing, Two Pointers/Sliding Window, Binary Search, Linked Lists, Stacks/Queues, Trees (BFS/DFS/BST), Graphs (BFS/DFS/Topo/Dijkstra), and 1D/2D/Knapsack Dynamic Programming.",
+        "tag": "Roadmap"
+      }
+    ]
+  },
+  {
+    "slug": "placement-os",
+    "section": "placement",
+    "order": 1,
+    "category": "Operating Systems",
+    "title": "Operating Systems (OS) Complete Placement Course",
+    "instructor": "Gate Smashers Complete OS Track",
+    "durationLabel": "Full Video Course • Core CS Round",
+    "videoUrl": "https://www.youtube.com/watch?v=bkSWJJZNgf8&list=PLxCzCOWd7aiGz9donHRrE9I3Mwn6XdP8p",
+    "summary": "Master processes vs threads, CPU scheduling, synchronization primitives, deadlocks, virtual memory, paging, and thrashing for technical and SDE interviews.",
+    "guideContent": "# Operating Systems — Deep Placement Guide\n\nOperating Systems questions appear in almost every **Technical Round (Round 1 / Round 2)** and **Online Assessment MCQ section**. Interviewers look for mental models, not textbook definitions.\n\n## 1. Process vs Thread (Most Asked Question)\n| Dimension | Process | Thread |\n|---|---|---|\n| Memory Space | Isolated virtual address space | Shares Heap, Code & Data with sibling threads |\n| Stack & Registers | Own stack + PCB | Own Stack + TCB (Thread Control Block) |\n| Context Switch Cost | Expensive (TLB flush + page table switch) | Fast (same address space) |\n| IPC | Pipes, Sockets, Shared Memory, Message Queues | Shared variables guarded by Mutex/Locks |\n\n> **Why interviewers ask this:** Expect follow-ups like *\"What happens on a context switch?\"* or *\"Can one crashed thread bring down the whole process?\"* (Yes, because threads share the same virtual address space and signal handlers.)\n\n## 2. Synchronization, Mutex vs Semaphore\n- **Critical Section Problem:** Requires three guarantees — *Mutual Exclusion*, *Progress*, and *Bounded Waiting*.\n- **Mutex (Lock):** Binary *ownership* mechanism. Only the thread that acquires the mutex can release it.\n- **Semaphore:** Signaling variable (`wait()`/`P()` and `signal()`/`V()`). Counting semaphores manage `N` instances of a resource; binary semaphores act as signals between producer & consumer threads.\n\n## 3. Deadlocks — Four Coffman Conditions & Handling\nA deadlock occurs ONLY when **all four** hold simultaneously:\n1. **Mutual Exclusion** — resource cannot be shared.\n2. **Hold and Wait** — holding >=1 resource while waiting for another.\n3. **No Preemption** — OS cannot forcibly take a held resource.\n4. **Circular Wait** — `P1 -> P2 -> ... -> Pn -> P1` cycle.\n\n**Prevention:** Break circular wait cleanly via global **resource lock ordering** (always acquire Lock A before Lock B). Detection/Avoidance uses **Banker's Algorithm** (`Need = Max - Allocation`).\n\n## 4. Virtual Memory, Paging & Page Replacement\n- **Paging:** Divides physical RAM into fixed-size **Frames** and logical memory into **Pages** -> eliminates external fragmentation.\n- **TLB (Translation Lookaside Buffer):** Hardware associative cache storing recent `Page# -> Frame#` mappings so memory access stays fast.\n- **Page Fault:** Page not in RAM (`valid bit = 0`) -> OS traps to kernel, loads page from swap/disk, updates page table.\n- **Belady's Anomaly:** Giving *more* frames causes *more* page faults in FIFO, never in stack algorithms like **LRU** or **Optimal**.\n- **Thrashing:** System spends more time swapping pages than executing CPU instructions when degree of multiprogramming exceeds available working set frames.",
+    "keyQuestions": [
+      {
+        "question": "Difference between Mutex and Binary Semaphore?",
+        "answer": "A Mutex has thread ownership — the same thread that locks it must unlock it, making it ideal for protecting critical sections and preventing priority inversion via priority inheritance. A Semaphore is a signaling mechanism where any thread can call signal() to wake another thread (e.g. Producer-Consumer).",
+        "tag": "Concurrency"
+      },
+      {
+        "question": "What happens in RAM & CPU during a System Call?",
+        "answer": "The CPU switches from User Mode (ring 3) to Kernel Mode (ring 0) via a software interrupt/trap instruction, saves user registers on the kernel stack, verifies arguments safely, executes kernel routine, and restores context back to User Mode.",
+        "tag": "Kernel"
+      },
+      {
+        "question": "How does LRU Page Replacement work and why is it better than FIFO?",
+        "answer": "LRU evicts the page least recently accessed, respecting temporal locality and guaranteeing freedom from Belady's Anomaly (unlike FIFO). In systems/coding interviews, LRU Cache is implemented in O(1) using a HashMap + Doubly Linked List.",
+        "tag": "Memory"
+      }
+    ]
+  },
+  {
+    "slug": "placement-dbms",
+    "section": "placement",
+    "order": 2,
+    "category": "DBMS & SQL",
+    "title": "DBMS, Normalization, Indexing & SQL Full Course",
+    "instructor": "Gate Smashers DBMS Complete Series",
+    "durationLabel": "Full Video Course • Queries & Design",
+    "videoUrl": "https://www.youtube.com/watch?v=kBdlM6hNDAE&list=PLxCzCOWd7aiFAN6I8CuViBuCdJgiOkT2Y",
+    "summary": "Understand ACID transactions, normalization (1NF to BCNF), B+ Tree indexing, isolation levels, locks, and practical SQL query writing asked in SDE interviews.",
+    "guideContent": "# DBMS & SQL — Deep Placement Guide\n\nAlmost every placement interview asks both **database internals (ACID, Indexing, Normalization)** and **live SQL queries** (`Nth highest salary`, `department top earners`, `self joins`).\n\n## 1. ACID Properties & Isolation Levels\n- **Atomicity (All or Nothing):** Powered by Write-Ahead Undo/Redo logs.\n- **Consistency:** Database moves from one valid constraint-preserving state to another.\n- **Isolation:** Concurrent transactions appear isolated. Controlled by isolation levels:\n  1. **Read Uncommitted** -> allows Dirty Reads.\n  2. **Read Committed** (PostgreSQL default) -> prevents Dirty Reads, allows Non-Repeatable Reads.\n  3. **Repeatable Read** (MySQL InnoDB default via MVCC) -> prevents Non-Repeatable Reads.\n  4. **Serializable** -> eliminates Phantom Reads via range locks or strict conflict ordering.\n- **Durability:** Committed data survives crashes via WAL flushed to disk (`fsync`).\n\n## 2. Normalization Walkthrough (Why & How)\nEliminates Insertion, Update, and Deletion anomalies:\n- **1NF:** Atomic cell values, no repeating groups.\n- **2NF:** In 1NF + **no Partial Dependency** (non-prime attribute cannot depend on only part of a composite candidate key).\n- **3NF:** In 2NF + **no Transitive Dependency** (`Key -> NonPrime1 -> NonPrime2`).\n- **BCNF:** For every non-trivial dependency `X -> Y`, `X` MUST be a Super Key.\n\n## 3. Why Databases Use B+ Trees Instead of B-Trees or Hash Maps\n- **Hash Index:** `O(1)` exact equality lookup, but **useless for range queries** (`WHERE age BETWEEN 20 AND 30` or `ORDER BY`).\n- **B+ Tree:** Stores data pointers ONLY in leaf nodes and links leaf nodes sequentially (`Linked List`). Internal nodes hold more keys per disk block -> shallow tree height (`3–4` disk reads for millions of rows) + blazing-fast range scans!\n\n## 4. High-Frequency SQL Patterns\n```sql\n-- 2nd Highest Salary safely handling duplicates & NULL\nSELECT MAX(salary) AS second_highest\nFROM Employees\nWHERE salary < (SELECT MAX(salary) FROM Employees);\n\n-- Top 3 salaries per department using Window Function\nWITH Ranked AS (\n  SELECT name, dept_id, salary,\n         DENSE_RANK() OVER (PARTITION BY dept_id ORDER BY salary DESC) AS rnk\n  FROM Employees\n)\nSELECT name, dept_id, salary FROM Ranked WHERE rnk <= 3;\n```",
+    "keyQuestions": [
+      {
+        "question": "Difference between Clustered and Non-Clustered Index?",
+        "answer": "A Clustered Index physically orders table rows on disk according to the index key (only 1 per table, usually Primary Key). A Non-Clustered Index maintains a separate B+ Tree storing key + row pointer/PK lookup (a table can have many).",
+        "tag": "Indexing"
+      },
+      {
+        "question": "Difference between WHERE and HAVING in SQL?",
+        "answer": "WHERE filters individual rows BEFORE GROUP BY aggregation runs. HAVING filters aggregated groups AFTER GROUP BY completes (and can reference COUNT/SUM/AVG).",
+        "tag": "SQL"
+      },
+      {
+        "question": "What is Denormalization and when would you intentionally use it?",
+        "answer": "Intentionally introducing controlled redundancy (e.g. storing order_total or author_name directly) to avoid expensive multi-table JOINs in read-heavy analytics or high-throughput APIs.",
+        "tag": "Design"
+      }
+    ]
+  },
+  {
+    "slug": "placement-cn",
+    "section": "placement",
+    "order": 3,
+    "category": "Computer Networks",
+    "title": "Computer Networks Complete Placement Course",
+    "instructor": "Gate Smashers CN Series",
+    "durationLabel": "Full Video Course • Protocols & Web",
+    "videoUrl": "https://www.youtube.com/watch?v=JFF2vJaN0Cw&list=PLxCzCOWd7aiGFBD2-2joCpWOLUrDLvVV_",
+    "summary": "Understand OSI vs TCP/IP layers, what happens when you type a URL, TCP 3-way handshake, congestion control, HTTP/HTTPS TLS, DNS, and subnetting.",
+    "guideContent": "# Computer Networks — Deep Placement Guide\n\nBackend and full-stack interviewers frequently open with *\"What happens when you type `google.com` in your browser and press Enter?\"* — mastering CN helps you crush that exact question.\n\n## 1. End-to-End Request Lifecycle (Type URL -> Webpage Renders)\n1. **DNS Resolution:** Browser checks Browser Cache -> OS Cache (`/etc/hosts`) -> Local Resolver (ISP) -> Root DNS -> `.com` TLD -> Authoritative Nameserver -> returns IP address (`UDP port 53`).\n2. **TCP 3-Way Handshake:** Client sends `SYN` -> Server replies `SYN-ACK` -> Client sends `ACK`.\n3. **TLS Handshake (for HTTPS):** Exchange cipher suites, verify server SSL certificate chain against trusted CAs, derive symmetric session key via ECDHE.\n4. **HTTP Request / Response:** Browser sends `GET / HTTP/1.1` (or HTTP/2 multiplexed stream); Load Balancer routes to Backend -> Server returns HTML (`200 OK`) -> Browser parses DOM/CSSOM and fetches assets.\n5. **TCP Teardown (`FIN`/`ACK`):** Enters `TIME_WAIT` (`2 * MSL`) so delayed stray packets don't corrupt new sockets.\n\n## 2. TCP vs UDP — Engineering Trade-offs\n| Feature | TCP | UDP |\n|---|---|---|\n| Connection | Connection-oriented (3-way handshake) | Connectionless |\n| Reliability | Guaranteed delivery, ACKs, Retransmission, Ordered | Best-effort, no ACKs, packets can drop/reorder |\n| Flow & Congestion Control | Sliding Window + AIMD / Slow Start | None (handled at app layer if needed) |\n| Use Cases | HTTP/REST, SSH, Database connections, Email | Live Video/Voice calls, Online Gaming, DNS, QUIC/HTTP3 |\n\n## 3. HTTP Status Codes Every Engineer Must Know\n- **2xx:** `200 OK`, `201 Created`, `204 No Content`\n- **3xx:** `301 Moved Permanently` (cached), `302/307 Temporary Redirect`, `304 Not Modified`\n- **4xx:** `400 Bad Request`, `401 Unauthorized` (not logged in), `403 Forbidden` (logged in but lacks role), `404 Not Found`, `409 Conflict`, `429 Too Many Requests`\n- **5xx:** `500 Internal Server Error`, `502 Bad Gateway`, `503 Service Unavailable`, `504 Gateway Timeout`",
+    "keyQuestions": [
+      {
+        "question": "Difference between HTTP and HTTPS? Does HTTPS encrypt the domain name?",
+        "answer": "HTTPS wraps HTTP inside TLS encryption, ensuring Confidentiality, Integrity, and Server Authentication. The URL path, headers, cookies, and body are encrypted, though the initial DNS lookup and TLS SNI hostname are visible unless Encrypted Client Hello (ECH) & DoH are active.",
+        "tag": "Web & Security"
+      },
+      {
+        "question": "Difference between 401 Unauthorized and 403 Forbidden?",
+        "answer": "401 means Authentication failed or missing credentials (who are you?). 403 means Authentication succeeded, but Authorization failed (we know you're a student, and you cannot access /admin).",
+        "tag": "HTTP/REST"
+      }
+    ]
+  },
+  {
+    "slug": "placement-oops",
+    "section": "placement",
+    "order": 4,
+    "category": "OOPs & System Design",
+    "title": "OOPs, SOLID Principles & Low-Level Design Course",
+    "instructor": "Kunal Kushwaha OOP Series",
+    "durationLabel": "Full Video Course • Java / C++ & LLD",
+    "videoUrl": "https://www.youtube.com/watch?v=BSVKUk58K6U&list=PL9gnSGHSqcno1G3XjUbwzXHL8_EttOuKk",
+    "summary": "Go beyond textbook definitions: master polymorphism internals, virtual tables, abstract classes vs interfaces, SOLID design principles, and interview LLD patterns.",
+    "guideContent": "# Object-Oriented Programming & LLD — Deep Placement Guide\n\nInterviewers reject textbook definitions like *\"Polymorphism means many forms.\"* Instead, explain **how language runtimes dispatch calls** and **how SOLID principles keep production code clean**.\n\n## 1. The 4 Pillars With Real Engineering Meaning\n- **Encapsulation:** Binding state + invariants together inside a class and guarding mutations via access modifiers/methods (e.g., preventing negative bank balance directly).\n- **Abstraction:** Exposing *what* an object does while hiding implementation complexity (`PaymentGateway.charge()` hides Stripe/Razorpay HTTP details).\n- **Inheritance & Composition:** Prefer **Composition over Inheritance** (`has-a` instead of fragile deep `is-a` hierarchies) to avoid tightly coupled subclasses.\n- **Polymorphism:**\n  - *Compile-time (Static):* Method Overloading / Operator Overloading — resolved at compile time.\n  - *Runtime (Dynamic):* Method Overriding resolved via **vtable / dynamic dispatch** at runtime using the actual object instance type.\n\n## 2. Abstract Class vs Interface (Clean Comparison)\n- **Abstract Class:** Partial abstraction, can maintain instance state (fields), constructors, and concrete helper methods. Single inheritance in Java.\n- **Interface:** Pure behavioral contract (`can-do`), supports implementing multiple interfaces cleanly, ideal for Dependency Inversion (`NotificationSender` implemented by `EmailSender` & `SmsSender`).\n\n## 3. SOLID Principles (Asked in Product Companies & Startups)\n- **S — Single Responsibility:** A class should have one reason to change (`InvoiceCalculator` separate from `InvoicePdfPrinter`).\n- **O — Open/Closed:** Open for extension, closed for modification (add a `UpiDiscount` strategy class without editing `if/else` chains everywhere).\n- **L — Liskov Substitution:** Subclasses must safely replace base classes without breaking expectations (famous counterexample: `Square extends Rectangle` violating independent width/height setters).\n- **I — Interface Segregation:** Split fat interfaces so clients aren't forced to implement unused methods.\n- **D — Dependency Inversion:** Depend on abstractions (interfaces), not concrete implementations -> makes unit testing with mocks effortless!",
+    "keyQuestions": [
+      {
+        "question": "In C++, why can a Destructor be virtual, but a Constructor cannot?",
+        "answer": "Virtual dispatch relies on the object's vptr (virtual table pointer), which is only initialized inside the constructor! So a virtual constructor makes no sense. Conversely, a base class destructor MUST be virtual when deleting a derived object through a base pointer, otherwise the derived destructor never runs and leaks memory.",
+        "tag": "C++ / Runtime"
+      },
+      {
+        "question": "Explain Runtime Polymorphism using a practical example.",
+        "answer": "Define an interface NotificationService with send(msg). EmailNotifier and PushNotifier override send(). A dispatcher function accepts List<NotificationService> and calls service.send() without knowing concrete types — at runtime JVM/vtable dispatches the right class implementation.",
+        "tag": "Design"
+      }
+    ]
+  },
+  {
+    "slug": "placement-aptitude",
+    "section": "placement",
+    "order": 5,
+    "category": "Aptitude & OA Prep",
+    "title": "Quantitative Aptitude & Logical Reasoning Full Course",
+    "instructor": "CareerRide Placement Series",
+    "durationLabel": "Full Video Course • Campus OA Clearing",
+    "videoUrl": "https://www.youtube.com/playlist?list=PLpyc33gOcbVA4qXMoQ5vmhefTruk5t9lt",
+    "summary": "Clear the very first elimination barrier in campus drives: master high-frequency quant topics, percentage shortcuts, ratios, probability, P&C, and OA time management.",
+    "guideContent": "# Quantitative Aptitude & Reasoning — Clearing Round 1 OAs\n\nEven top coders miss great companies if they fail **Round 1 Aptitude + CS MCQ Online Assessments** (TCS NQT, Infosys, Accenture, Deloitte, Goldman Sachs, JP Morgan, Capgemini).\n\n## 1. Highest-ROI Topics (80% of Questions Come From Here)\n1. **Percentages & Profit/Loss:** Convert percentages to fractions immediately (`12.5% = 1/8`, `16.66% = 1/6`, `14.28% = 1/7`, `37.5% = 3/8`). Successive change formula: `a + b + (ab / 100)`.\n2. **Time & Work / Pipes:** Always assume total work = **LCM of days** instead of `1/x + 1/y` fractions! Speeds up solving by 3x.\n3. **Time, Speed & Distance:** Relative speed (`v1 + v2` opposite, `|v1 - v2|` same direction). Convert `km/h -> m/s` by `* 5/18`.\n4. **Ratios, Mixtures & Alligation:** Use criss-cross alligation method to solve weighted averages in 10 seconds.\n5. **Permutation, Combination & Probability:** Master `nCr` selection with restrictions (\"always together\" = tie as 1 unit; \"never together\" = gap method) + Conditional Probability (`P(A|B)`).\n\n## 2. Exam Strategy That Saves Marks\n- **Two-Pass Rule:** On pass 1, solve every 30-second question first (flag tricky puzzles). On pass 2, return to flagged questions.\n- **Unit Digit & Option Elimination:** Check last digits (`*7 * *3 -> ends in 1`), divisibility rules (`9` and `11`), and extreme approximations before doing full 4-digit multiplication!",
+    "keyQuestions": [
+      {
+        "question": "Shortcut for Time & Work problems involving A, B, and leaving midway?",
+        "answer": "Take Total Work = LCM(daysA, daysB). Compute each person's daily efficiency (units/day). Subtract the work done by the person who worked alone or left early, then divide remaining work by combined efficiency.",
+        "tag": "Quant Shortcut"
+      },
+      {
+        "question": "How to tackle Negative Marking in campus OAs?",
+        "answer": "Never blind-guess among 4 options. Only take a calculated pick when elimination narrows choices down to 2 plausible options with strong bounds/unit-digit confidence.",
+        "tag": "Exam Strategy"
+      }
+    ]
+  },
+  {
+    "slug": "placement-hr-sde",
+    "section": "placement",
+    "order": 6,
+    "category": "Interview & HR Strategy",
+    "title": "SDE Rounds Playbook, Project Pitch & HR Behavioral Guide",
+    "instructor": "Learnix Career Guide (+ Add Your Course Link)",
+    "durationLabel": "Interactive Guide • Rounds, STAR & Projects",
+    "videoUrl": "",
+    "summary": "Complete blueprint for Online Assessments, Live Coding Rounds, Project Architecture Deep-Dives, Managerial Rounds, and HR Behavioral Questions using proven STAR templates.",
+    "guideContent": "# SDE Placement Rounds & HR Playbook — Full Blueprint\n\nCracking an offer is not just passing test cases — **communication, project ownership, and structured behavioral answers** turn borderline technical interviews into final offers.\n\n## 1. Anatomy of a Software Engineering Interview Loop\n- **Round 1 — Online Assessment (60–90 mins):** 2–3 DSA problems + Aptitude/CS MCQs. Write bug-free edge-case handling (`n = 0`, duplicates, integer overflow using `long long`, negative inputs).\n- **Round 2 — Technical / DSA Live Coding (45–60 mins):**\n  - **Step 1:** Clarify constraints (`N <= 10^5` means you need `O(N)` or `O(N log N)`, NOT `O(N^2)`!).\n  - **Step 2:** State brute force + complexity in 1 minute, then optimize aloud.\n  - **Step 3:** Dry run on an example BEFORE writing code, then test edge cases after coding.\n- **Round 3 — Resume & Project Deep Dive / Core CS:**\n  - Be ready to draw your project architecture on paper/whiteboard: API routes, DB schema choices, JWT auth flow, why MongoDB/SQL, bottlenecks, and how you tested/deployed it.\n- **Round 4 — Hiring Manager / HR Round:** Evaluates ownership, culture fit, conflict handling, stability, and curiosity.\n\n## 2. How to Pitch Your B.Tech Project in 60 Seconds (Learnix / MERN Example)\n> *\"I built Learnix, a full-stack B.Tech learning and placement platform using React, Node/Express, and MongoDB. It integrates Judge0 for multi-language sandboxed code execution, handles private PDF resume ATS parsing with magic-byte validation, computes real progress streaks server-side via scheduled IST cron jobs, and enforces JWT role-based access control between students and admins.\"*\n\n**Be ready for follow-ups:** *\"Why store hidden test cases with `select: false`?\"*, *\"How did you prevent XSS/SQLi/file spoof attacks?\"*, *\"What broke during testing and how did you debug it?\"*\n\n## 3. STAR Framework for Behavioral & HR Questions\nStructure every behavioral answer as **S**ituation (15%) -> **T**ask (15%) -> **A**ction YOU took (55%) -> measurable **R**esult (15%).\n\n> Want a specific YouTube interview/HR/System Design crash course embedded right here? Click **Set / Change Video Link** above and paste any YouTube video or playlist URL!",
+    "keyQuestions": [
+      {
+        "question": "How to answer \"Tell me about yourself\" cleanly in 45 seconds?",
+        "answer": "Use Present-Past-Future: (1) Your degree/branch & core strength (DSA + Full-Stack MERN), (2) 1–2 concrete projects or internships with measurable impact/scale, (3) Why you are excited about this SDE role & company's engineering problems.",
+        "tag": "HR Opening"
+      },
+      {
+        "question": "What if I get stuck mid-way in a live coding interview?",
+        "answer": "Never go silent for 3 minutes. Think aloud: 'My O(N^2) nested loop violates N <= 10^5. Since I'm repeatedly querying pairs/ranges, let me consider sorting, prefix sums, or a HashMap to drop the inner lookup to O(1).' Interviewers actively give hints when they hear clear thought steps.",
+        "tag": "Live Coding"
+      },
+      {
+        "question": "Smart questions YOU should ask the interviewer at the end?",
+        "answer": "Ask engineering questions that show ownership: 'What does a typical first 90 days onboarding project look like for an SDE-1 on your team?' or 'What is the biggest scaling or reliability bottleneck your team tackled recently?'",
+        "tag": "Closing"
+      }
+    ]
+  }
+]

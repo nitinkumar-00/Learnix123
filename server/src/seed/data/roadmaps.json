@@ -3,6 +3,7 @@
     "title": "Full-Stack Web Development (MERN)",
     "slug": "web-development",
     "description": "End-to-end roadmap from semantic HTML, modern CSS, and JavaScript to React, Node.js, Express, MongoDB, and cloud deployment.",
+    "overviewNotes": "## Full-Stack MERN Learning Guide\n\nFollow each module sequentially and build mini-projects as you go rather than passively reading:\n1. **Frontend Foundation**: HTML5 semantics -> Flexbox & Grid -> Modern ES6+ Async JS.\n2. **UI Engineering**: React components, hooks, Context API, React Router.\n3. **Backend & Data**: Node.js + Express REST APIs, JWT auth, Mongoose indexing & security.\n4. **Production Readiness**: Integration tests, environment validation, and cloud deployment.",
     "category": "Web Development",
     "level": "Beginner",
     "estimatedWeeks": 12,
@@ -15,21 +16,31 @@
         "description": "Master semantic markup, Flexbox, CSS Grid, forms, accessibility, and mobile-first responsive layouts.",
         "estimatedHours": 14,
         "topics": ["HTML", "CSS", "Flexbox", "Grid"],
+        "keyTakeaways": [
+          "Use semantic tags (<header>, <nav>, <main>, <article>, <footer>) for SEO & screen-reader accessibility.",
+          "Use Flexbox for 1D row/column alignment and CSS Grid for 2D page layouts.",
+          "Always include <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"> and mobile-first breakpoints."
+        ],
+        "content": "### Study Notes: HTML5 & Modern CSS\n\n#### 1. Semantic HTML & Forms\n- Prefer `<button type=\"button\">` over clickable `<div>`s so keyboard navigation (`Tab`/`Enter`) works automatically.\n- Pair every `<input>` with `<label htmlFor=\"...\">`.\n\n#### 2. Flexbox vs CSS Grid Cheat Sheet\n```css\n/* 1D Centering & Toolbar Alignment */\n.navbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }\n\n/* 2D Responsive Card Grid without media-query boilerplate */\n.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }\n```\n\n#### Practice Task\nBuild a responsive landing page + login card layout using only semantic tags and Grid/Flexbox.",
         "resources": [
-          { "title": "MDN – Learn Web Development", "url": "https://developer.mozilla.org/en-US/docs/Learn" },
-          { "title": "web.dev – Learn CSS", "url": "https://web.dev/learn/css" }
+          { "title": "MDN – Learn Web Development", "url": "https://developer.mozilla.org/en-US/docs/Learn" }
         ]
       },
       {
         "stepId": "web-js-core",
         "order": 2,
         "title": "Modern JavaScript (ES6+) & Async Programming",
-        "description": "Understand closures, prototypes, promises, async/await, Fetch API, and DOM manipulation.",
+        "description": "Understand closures, prototypes, promises, async/await, event loop, and Fetch API.",
         "estimatedHours": 18,
         "topics": ["JavaScript", "DOM", "Async/Await"],
+        "keyTakeaways": [
+          "Microtasks (Promise.then / async-await) always flush before Macrotasks (setTimeout).",
+          "Use const by default, let for reassignment, and avoid var.",
+          "Understand closures: inner functions retain lexical access to outer scope variables."
+        ],
+        "content": "### Study Notes: ES6+ & Event Loop\n\n#### 1. Event Loop Execution Order\n1. Synchronous Call Stack executes to completion.\n2. **Microtask Queue** (`Promise.then`, `queueMicrotask`) drains completely.\n3. **Macrotask Queue** (`setTimeout`, `setInterval`, I/O callbacks) runs one task, then checks microtasks again.\n\n#### 2. Async/Await with Proper Error Handling\n```javascript\nasync function fetchUser(id) {\n  try {\n    const res = await fetch(`/api/users/${id}`);\n    if (!res.ok) throw new Error(`HTTP ${res.status}`);\n    return await res.json();\n  } catch (err) {\n    console.error('Failed:', err.message);\n    throw err;\n  }\n}\n```\n\n#### 3. Array Methods You Use Daily\n`map` (transform), `filter` (subset), `reduce` (aggregate), `find` (first match), `some`/`every` (boolean checks).",
         "resources": [
-          { "title": "javascript.info – The Modern JavaScript Tutorial", "url": "https://javascript.info/" },
-          { "title": "MDN – JavaScript Guide", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide" }
+          { "title": "javascript.info – The Modern JavaScript Tutorial", "url": "https://javascript.info/" }
         ]
       },
       {
@@ -39,9 +50,14 @@
         "description": "Build reusable components, custom hooks, React Router navigation, Context API, and Tailwind CSS interfaces.",
         "estimatedHours": 22,
         "topics": ["React", "Tailwind CSS", "React Router"],
+        "keyTakeaways": [
+          "Keep state minimal and lift shared state to the lowest common ancestor.",
+          "Always supply stable unique keys (like item._id) when rendering lists — never array index for dynamic lists.",
+          "Clean up subscriptions/timers inside useEffect return callbacks."
+        ],
+        "content": "### Study Notes: React Patterns\n\n#### 1. Rules of Hooks\n- Call hooks only at the top level of React function components or custom hooks (`use*`).\n- Never mutate state directly (`setItems(prev => [...prev, newItem])`).\n\n#### 2. Data Fetching Pattern (Loading / Error / Data)\n```jsx\nconst [state, setState] = useState({ data: null, loading: true, error: '' });\nuseEffect(() => {\n  let active = true;\n  api.get('/items').then((res) => {\n    if (active) setState({ data: res.data, loading: false, error: '' });\n  }).catch((err) => {\n    if (active) setState({ data: null, loading: false, error: err.message });\n  });\n  return () => { active = false; };\n}, []);\n```",
         "resources": [
-          { "title": "React Official Docs", "url": "https://react.dev/learn" },
-          { "title": "Tailwind CSS Docs", "url": "https://tailwindcss.com/docs" }
+          { "title": "React Official Docs", "url": "https://react.dev/learn" }
         ]
       },
       {
@@ -51,9 +67,14 @@
         "description": "Design modular Express APIs, middleware, JWT authentication, input validation, and centralized error handling.",
         "estimatedHours": 18,
         "topics": ["Node.js", "Express", "JWT", "REST API"],
+        "keyTakeaways": [
+          "Separate Routes -> Validators -> Controllers -> Services -> Models for clean testability.",
+          "Wrap async route handlers to forward errors cleanly to centralized error middleware.",
+          "Always verify resource ownership (`doc.user.toString() === req.user.id`) on private endpoints."
+        ],
+        "content": "### Study Notes: Express Layered Architecture\n\n1. **Router**: Maps URL + HTTP method, attaches auth/role/rate-limit/validator middleware.\n2. **Validator (`express-validator`)**: Rejects malformed payloads with HTTP `422` before reaching business logic.\n3. **Controller**: Extracts `req.params`/`req.body`/`req.user`, calls service, returns consistent JSON `{ success, data, message }`.\n4. **Service**: Contains pure business logic and DB queries.\n\n#### JWT Security Checklist\n- Hash passwords with `bcrypt` cost >= 10–12.\n- Exclude `passwordHash` by default (`select: false`).\n- Support token invalidation via `tokenVersion` on password change or logout.",
         "resources": [
-          { "title": "Express.js Guide", "url": "https://expressjs.com/en/guide/routing.html" },
-          { "title": "Node.js Documentation", "url": "https://nodejs.org/en/docs" }
+          { "title": "Express.js Guide", "url": "https://expressjs.com/en/guide/routing.html" }
         ]
       },
       {
@@ -63,9 +84,14 @@
         "description": "Model schemas with Mongoose indexes, secure uploads, write automated tests, and deploy full-stack apps.",
         "estimatedHours": 16,
         "topics": ["MongoDB", "Mongoose", "Testing", "Deployment"],
+        "keyTakeaways": [
+          "Add indexes on foreign keys, unique fields, and frequent query filters.",
+          "Use .lean() on read-only queries for lower memory overhead.",
+          "Never commit .env secrets; verify startup fails if JWT_SECRET is missing in production."
+        ],
+        "content": "### Study Notes: Mongoose & Production Checklist\n\n#### 1. Indexes & Performance\n- Unique index: `{ email: 1 }` prevents duplicate users at the database engine level.\n- Compound index: `{ user: 1, createdAt: -1 }` speeds up per-user sorted feeds.\n\n#### 2. Pre-Deployment Checklist\n- Run Jest + Supertest integration suite against `mongodb-memory-server`.\n- Run `vite build` to verify production bundle.\n- Enable `helmet`, strict `cors` allowlist, rate limiters, and `express-mongo-sanitize`.",
         "resources": [
-          { "title": "Mongoose Official Docs", "url": "https://mongoosejs.com/docs/guide.html" },
-          { "title": "MongoDB University Free Courses", "url": "https://learn.mongodb.com/" }
+          { "title": "Mongoose Official Docs", "url": "https://mongoosejs.com/docs/guide.html" }
         ]
       }
     ]
@@ -74,6 +100,7 @@
     "title": "Data Structures & Algorithms Mastery",
     "slug": "dsa-mastery",
     "description": "Structured DSA preparation path covering complexity analysis, linear structures, trees, graphs, and dynamic programming for coding interviews.",
+    "overviewNotes": "## Striver-Style DSA Study Plan\n\nConsistency beats cramming. Solve **2–3 problems daily**:\n- **Week 1–2**: Big-O, Arrays, Prefix Sums, Sliding Window, Two Pointers.\n- **Week 3–4**: Binary Search, Sorting, Linked Lists, Monotonic Stacks & Deques.\n- **Week 5–7**: Recursion, Trees, Graphs (BFS/DFS/Topo/Dijkstra).\n- **Week 8–10**: 1D/2D Dynamic Programming & Mock Timed Contests.",
     "category": "DSA",
     "level": "Intermediate",
     "estimatedWeeks": 10,
@@ -86,10 +113,12 @@
         "description": "Analyze Big-O bounds and solve prefix sum, sliding window, and two-pointer array/string problems.",
         "estimatedHours": 15,
         "topics": ["Big-O", "Arrays", "Strings"],
-        "resources": [
-          { "title": "NeetCode Roadmap", "url": "https://neetcode.io/roadmap" },
-          { "title": "GeeksforGeeks – Analysis of Algorithms", "url": "https://www.geeksforgeeks.org/analysis-of-algorithms-set-1-asymptotic-analysis/" }
-        ]
+        "practiceProblemSlugs": ["two-sum-indices", "maximum-subarray-kadane", "longest-substring-no-repeat"],
+        "keyTakeaways": [
+          "10^8 basic operations roughly take ~1 second in C++ / ~10^7 in Python/JS.",
+          "n <= 10^5 requires O(n) or O(n log n); n <= 20 signals backtracking/bitmask DP."
+        ],
+        "content": "### Study Notes: Constraint-to-Complexity Guide\n\n| Input Size `n` | Max Acceptable Complexity | Typical Techniques |\n|---|---|---|\n| `n <= 20` | `O(2^n)` or `O(n!)` | Recursion, Backtracking |\n| `n <= 1000` | `O(n^2)` | Nested loops, 2D DP |\n| `n <= 10^5` | `O(n log n)` or `O(n)` | Sorting, Binary Search, Two Pointers, Sliding Window, Hashing |\n| `n <= 10^9` | `O(log n)` or `O(1)` | Binary Search on Answer, Math |"
       },
       {
         "stepId": "dsa-search-sort",
@@ -98,9 +127,12 @@
         "description": "Master merge/quick sort, custom comparators, hash maps, and binary search on monotonic answer spaces.",
         "estimatedHours": 14,
         "topics": ["Searching", "Sorting", "Hashing"],
-        "resources": [
-          { "title": "CP-Algorithms – Binary Search", "url": "https://cp-algorithms.com/num_methods/binary_search.html" }
-        ]
+        "practiceProblemSlugs": ["binary-search-index", "search-rotated-sorted-array", "merge-intervals"],
+        "keyTakeaways": [
+          "Binary search works on ANY monotonic predicate, not only sorted arrays.",
+          "Always verify comparator strict weak ordering (no <= in C++ sort comparators)."
+        ],
+        "content": "### Study Notes: Search & Sort Patterns\n\n1. **Exact / Lower-Bound Binary Search**: Use `mid = l + (r - l) / 2`.\n2. **Rotated Array**: One half is always sorted; check if `target` falls inside that sorted range.\n3. **Interval Merging**: Sort by `start` ascending, extend `lastEnd = max(lastEnd, curEnd)` when overlapping."
       },
       {
         "stepId": "dsa-linear-ds",
@@ -109,9 +141,12 @@
         "description": "Implement fast/slow pointers, monotonic stacks/deques, and heap-based top-K solutions.",
         "estimatedHours": 16,
         "topics": ["Linked Lists", "Stacks", "Queues", "Heaps"],
-        "resources": [
-          { "title": "VisuAlgo – Data Structures", "url": "https://visualgo.net/en" }
-        ]
+        "practiceProblemSlugs": ["valid-parentheses", "daily-temperatures", "sliding-window-maximum", "kth-largest-element"],
+        "keyTakeaways": [
+          "Monotonic stack finds Next Greater / Previous Smaller in O(n).",
+          "Use Min-Heap of size k for k-th largest in a stream."
+        ],
+        "content": "### Study Notes: Linear Structures Mastery\n\n- **Stack**: Bracket validation, Reverse Polish Notation, Daily Temperatures, Largest Rectangle in Histogram.\n- **Deque**: Sliding Window Maximum in `O(n)`.\n- **Heap**: Top-K elements, Merge K Sorted Lists, Dijkstra."
       },
       {
         "stepId": "dsa-trees-graphs",
@@ -120,9 +155,12 @@
         "description": "Solve backtracking problems, binary tree/BST traversals, BFS/DFS, topological sort, and Dijkstra.",
         "estimatedHours": 22,
         "topics": ["Recursion", "Trees", "Graphs"],
-        "resources": [
-          { "title": "CP-Algorithms – Graph Algorithms", "url": "https://cp-algorithms.com/graph/breadth-first-search.html" }
-        ]
+        "practiceProblemSlugs": ["number-of-islands", "course-schedule-topological", "shortest-path-dijkstra"],
+        "keyTakeaways": [
+          "Mark grid/graph nodes visited immediately when pushing to BFS queue.",
+          "Skip stale priority queue entries in Dijkstra (`if (d > dist[u]) continue`)."
+        ],
+        "content": "### Study Notes: Tree & Graph Traversal\n\n- **Trees**: Master recursive height/diameter/LCA and queue-based level-order BFS.\n- **Graphs**: Practice Grid Flood Fill, Kahn's Topological Sort (cycle detection via `indegree`), and Dijkstra (`O((V+E) log V)`)."
       },
       {
         "stepId": "dsa-dp",
@@ -131,9 +169,12 @@
         "description": "Master 1D DP, knapsack, LCS/edit distance, and state optimization techniques.",
         "estimatedHours": 20,
         "topics": ["Dynamic Programming", "Memoization", "Tabulation"],
-        "resources": [
-          { "title": "CP-Algorithms – Intro to DP", "url": "https://cp-algorithms.com/dynamic_programming/intro-to-dp.html" }
-        ]
+        "practiceProblemSlugs": ["climbing-stairs", "house-robber", "coin-change-min-coins", "edit-distance", "longest-increasing-subsequence"],
+        "keyTakeaways": [
+          "Identify state (index, remaining capacity/target) and recurrence before coding.",
+          "Optimize O(n) space to O(1) whenever transitions depend only on the previous row/2 states."
+        ],
+        "content": "### Study Notes: DP Pattern Families\n\n1. **Fibonacci / 1D**: Climbing Stairs, House Robber.\n2. **Knapsack**: Coin Change, Subset Sum.\n3. **2D String DP**: Edit Distance, Longest Common Subsequence.\n4. **Subsequences**: LIS in `O(n log n)` via patience sorting."
       }
     ]
   },
@@ -141,6 +182,7 @@
     "title": "Programming Fundamentals",
     "slug": "programming-fundamentals",
     "description": "Build rock-solid coding fluency in C++, Java, or Python including control flow, OOP, memory model, and standard libraries.",
+    "overviewNotes": "## Programming Fundamentals Notes\n\nPick **one primary interview language** (C++, Java, or Python) and master standard I/O, OOP design principles, and built-in collections so syntax never slows you down during timed Online Assessments.",
     "category": "Programming",
     "level": "Beginner",
     "estimatedWeeks": 6,
@@ -153,10 +195,12 @@
         "description": "Write clean stdin/stdout programs with loops, conditionals, modular functions, and edge-case handling.",
         "estimatedHours": 10,
         "topics": ["Loops", "Functions", "Stdin/Stdout"],
-        "resources": [
-          { "title": "Python Official Tutorial", "url": "https://docs.python.org/3/tutorial/" },
-          { "title": "cppreference – C++ Standard Library", "url": "https://en.cppreference.com/w/" }
-        ]
+        "practiceProblemSlugs": ["maximum-element-and-sum", "valid-palindrome-alphanumeric"],
+        "keyTakeaways": [
+          "Always handle n = 1, empty strings, and negative integers cleanly.",
+          "Use fast I/O (`ios::sync_with_stdio(false)` in C++, `BufferedReader` in Java, `sys.stdin.read()` in Python) for large inputs."
+        ],
+        "content": "### Fast Standard Input Templates\n- **C++**: `ios::sync_with_stdio(false); cin.tie(nullptr);`\n- **Python**: `data = sys.stdin.read().split()`\n- **Java**: `BufferedReader` + `StringTokenizer` for `10^5+` integers.\n- **Node.js**: `fs.readFileSync(0, 'utf8').trim().split(/\\s+/);`"
       },
       {
         "stepId": "pf-oop",
@@ -165,20 +209,24 @@
         "description": "Understand encapsulation, inheritance, polymorphism, abstraction, and SOLID design basics.",
         "estimatedHours": 12,
         "topics": ["OOP", "Classes", "SOLID"],
-        "resources": [
-          { "title": "GeeksforGeeks – OOP Concepts", "url": "https://www.geeksforgeeks.org/object-oriented-programming-oops-concept-in-java/" }
-        ]
+        "keyTakeaways": [
+          "Encapsulation hides internal state behind validated methods.",
+          "Compile-time polymorphism = method overloading; Runtime polymorphism = virtual method overriding."
+        ],
+        "content": "### OOP Core Pillars Cheat Sheet\n1. **Encapsulation**: Bundle data + methods and restrict direct mutation (`private` fields + public APIs).\n2. **Abstraction**: Expose *what* an object does via interfaces/abstract classes, hiding *how*.\n3. **Inheritance**: Reuse shared contracts (`IS-A`), preferring composition (`HAS-A`) for flexibility.\n4. **Polymorphism**: Same interface behaving differently based on concrete subclass."
       },
       {
         "stepId": "pf-stl-collections",
         "order": 3,
         "title": "Standard Collections & Git Version Control",
-        "description": "Use C++ STL / Java Collections / Python built-ins efficiently and manage code with Git and GitHub.",
+        "description": "Use C++ STL / Java Collections / Python built-ins efficiently and manage code with Git.",
         "estimatedHours": 12,
         "topics": ["STL", "Collections", "Git"],
-        "resources": [
-          { "title": "Pro Git Book", "url": "https://git-scm.com/book/en/v2" }
-        ]
+        "keyTakeaways": [
+          "Hash Map / unordered_map gives O(1) average lookup; TreeMap / map gives O(log n) sorted keys.",
+          "Commit small logical units with clear Git messages and feature branches."
+        ],
+        "content": "### Essential Collections & Git Commands\n- **C++ STL**: `vector`, `unordered_map`, `map`, `set`, `stack`, `queue`, `priority_queue`.\n- **Git Daily Flow**: `git status` -> `git checkout -b feat/topic` -> `git add` -> `git commit -m \"...\"` -> `git push -u origin feat/topic`."
       }
     ]
   },
@@ -186,6 +234,7 @@
     "title": "Backend & Database Engineering",
     "slug": "backend-development",
     "description": "Design scalable backend services with SQL & NoSQL databases, caching, security, containerization, and system design basics.",
+    "overviewNotes": "## Backend & Database Engineering Guide\n\nGreat backend engineers think in terms of **data integrity, latency, security, and failure handling**. Use these notes to master HTTP semantics, database indexing, caching, Docker, and system design.",
     "category": "Backend",
     "level": "Intermediate",
     "estimatedWeeks": 9,
@@ -198,9 +247,11 @@
         "description": "Status codes, idempotency, JWT/sessions, RBAC, rate limiting, and API security best practices.",
         "estimatedHours": 12,
         "topics": ["HTTP", "REST API", "Security"],
-        "resources": [
-          { "title": "MDN – HTTP Overview", "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview" }
-        ]
+        "keyTakeaways": [
+          "GET, PUT, DELETE are idempotent; POST is non-idempotent.",
+          "Return accurate status codes: 200, 201, 400, 401, 403, 404, 409, 422, 500, 503."
+        ],
+        "content": "### HTTP & Security Reference\n- `401 Unauthorized` = Not authenticated (missing/invalid JWT).\n- `403 Forbidden` = Authenticated, but lacks role/ownership permission.\n- `409 Conflict` = Duplicate resource (email already exists / capacity reached).\n- `422 Unprocessable Entity` = Input validation failed."
       },
       {
         "stepId": "be-databases",
@@ -209,10 +260,11 @@
         "description": "Normalization, ACID transactions, indexing, query plans, aggregations, and schema design.",
         "estimatedHours": 18,
         "topics": ["SQL", "PostgreSQL", "MongoDB", "DBMS"],
-        "resources": [
-          { "title": "PostgreSQL Official Tutorial", "url": "https://www.postgresql.org/docs/current/tutorial.html" },
-          { "title": "MongoDB Documentation", "url": "https://www.mongodb.com/docs/manual/" }
-        ]
+        "keyTakeaways": [
+          "B-Tree indexes make reads O(log n) at the cost of slightly slower writes and extra storage.",
+          "ACID stands for Atomicity, Consistency, Isolation, Durability."
+        ],
+        "content": "### SQL vs NoSQL Decision Guide\n- Choose **SQL (PostgreSQL/MySQL)** when data is strongly relational, requires multi-table joins, or strict ACID financial/inventory integrity.\n- Choose **MongoDB** for hierarchical documents, rapid schema evolution, or high-write event logs.\n- Always inspect slow queries with `EXPLAIN` / `.explain('executionStats')`."
       },
       {
         "stepId": "be-testing-docker",
@@ -221,9 +273,11 @@
         "description": "Write integration tests with Supertest, containerize services with Docker, and apply Redis caching patterns.",
         "estimatedHours": 15,
         "topics": ["Docker", "Testing", "Redis"],
-        "resources": [
-          { "title": "Docker Get Started", "url": "https://docs.docker.com/get-started/" }
-        ]
+        "keyTakeaways": [
+          "Cache-Aside pattern: check Redis -> on miss read DB -> populate cache with TTL -> return.",
+          "Multi-stage Dockerfiles keep production images small and fast."
+        ],
+        "content": "### Caching & Containerization Notes\n- **Cache-Aside (Lazy Loading)** prevents caching unused cold keys.\n- Always set a **TTL (Time-To-Live)** and invalidate on writes to avoid stale data.\n- Write integration tests verifying auth, RBAC, validation errors, and ownership isolation."
       },
       {
         "stepId": "be-sysdesign",
@@ -232,9 +286,11 @@
         "description": "Load balancing, horizontal scaling, message queues, rate limiters, and CDN fundamentals.",
         "estimatedHours": 14,
         "topics": ["System Design", "Scaling", "Queues"],
-        "resources": [
-          { "title": "System Design Primer", "url": "https://github.com/donnemartin/system-design-primer" }
-        ]
+        "keyTakeaways": [
+          "Stateless backend nodes scale horizontally behind a Load Balancer.",
+          "Offload heavy jobs (PDF generation, emails, notifications) to async queues/workers."
+        ],
+        "content": "### System Design Building Blocks\n1. **CDN**: Caches static assets close to users.\n2. **Load Balancer (L4/L7)**: Distributes requests across healthy app instances (Round Robin / Least Connections).\n3. **Database Replication & Sharding**: Read replicas scale reads; horizontal sharding scales writes.\n4. **Rate Limiter**: Token Bucket or Sliding Window protects APIs from abuse."
       }
     ]
   },
@@ -242,6 +298,7 @@
     "title": "Placement & Career Preparation",
     "slug": "placement-preparation",
     "description": "Complete B.Tech campus placement toolkit covering aptitude, ATS resume crafting, CS core subjects, technical & HR interviews, and system design basics.",
+    "overviewNotes": "## Placement Readiness Playbook\n\nCampus hiring usually follows 4 rounds:\n1. **Online Assessment (OA)**: Aptitude + CS Core MCQs + 2 DSA coding problems.\n2. **Technical Round 1**: DSA live coding + time/space complexity optimization.\n3. **Technical Round 2**: Project deep-dive + DBMS, OS, CN, OOP + basic System Design.\n4. **HR / Managerial Round**: Behavioral STAR stories & communication clarity.",
     "category": "Placement",
     "level": "Intermediate",
     "estimatedWeeks": 8,
@@ -254,10 +311,11 @@
         "description": "Practice probability, permutations, percentages, time-speed-distance, and logical puzzles for OA rounds.",
         "estimatedHours": 14,
         "topics": ["Aptitude", "Reasoning", "Probability"],
-        "resources": [
-          { "title": "IndiaBIX – Aptitude Practice", "url": "https://www.indiabix.com/" },
-          { "title": "GeeksforGeeks – Placement Puzzles", "url": "https://www.geeksforgeeks.org/puzzles/" }
-        ]
+        "keyTakeaways": [
+          "Focus on Percentage, Ratio, Profit/Loss, P&C, Probability, and Time & Work — 75% of OA aptitude comes from these.",
+          "Never spend more than 90 seconds stuck on one MCQ during timed tests."
+        ],
+        "content": "### High-Frequency Aptitude Formulas\n- **Relative Speed**: Same direction `|v1 - v2|`; Opposite direction `v1 + v2`.\n- **Work Rate**: If A takes `x` days and B takes `y` days, together they finish in `(x * y) / (x + y)` days.\n- **P&C**: Order matters -> `nPr = n! / (n-r)!`; Selection only -> `nCr = n! / (r!(n-r)!)`."
       },
       {
         "stepId": "place-cs-core",
@@ -266,9 +324,11 @@
         "description": "Revise processes/threads, deadlocks, normalization, TCP/IP, HTTP, and OOP interview questions.",
         "estimatedHours": 16,
         "topics": ["Operating Systems", "DBMS", "Computer Networks", "OOP"],
-        "resources": [
-          { "title": "GeeksforGeeks – Last Minute Notes", "url": "https://www.geeksforgeeks.org/lmns-gq/" }
-        ]
+        "keyTakeaways": [
+          "Deadlock 4 Coffman conditions: Mutual Exclusion, Hold & Wait, No Preemption, Circular Wait.",
+          "DBMS Normalization removes insert/update/delete anomalies (1NF -> 2NF -> 3NF -> BCNF)."
+        ],
+        "content": "### Rapid CS Core Revision Notes\n- **OS**: Process has isolated memory space; Threads share heap/code within a process. Virtual memory uses Paging + TLB to translate virtual -> physical addresses.\n- **DBMS**: Clustered vs Non-clustered index; ACID properties; Inner vs Left Join.\n- **CN**: TCP (reliable, 3-way handshake SYN/SYN-ACK/ACK, congestion control) vs UDP (fast, connectionless); DNS -> TCP/TLS -> HTTP request lifecycle."
       },
       {
         "stepId": "place-resume",
@@ -277,9 +337,11 @@
         "description": "Craft a crisp 1-page resume with quantified metrics, strong action verbs, and clean GitHub READMEs.",
         "estimatedHours": 8,
         "topics": ["Resume", "GitHub", "Projects"],
-        "resources": [
-          { "title": "Tech Interview Handbook – Resume Guide", "url": "https://www.techinterviewhandbook.org/resume/" }
-        ]
+        "keyTakeaways": [
+          "Keep fresher resumes to 1 page, single-column text PDF (avoid image-heavy Canva exports that break ATS parsers).",
+          "Use XYZ formula: Accomplished [X] measured by [Y] by doing [Z]."
+        ],
+        "content": "### Resume Checklist Before Applying\n1. Verify contact header has email, phone, GitHub, and LinkedIn.\n2. Lead bullets with action verbs (*Built, Optimized, Automated, Designed*).\n3. Quantify impact (*\"Reduced API latency by 35%\"*, *\"Tested 25+ endpoints\"*).\n4. Upload your PDF to the **Learnix Resume Analyzer** page and target **80+ ATS score**!"
       },
       {
         "stepId": "place-interviews",
@@ -288,9 +350,11 @@
         "description": "Practice STAR behavioral stories, project deep-dives, live coding communication, and system design fundamentals.",
         "estimatedHours": 14,
         "topics": ["HR Interview", "Behavioral", "System Design"],
-        "resources": [
-          { "title": "Tech Interview Handbook", "url": "https://www.techinterviewhandbook.org/" }
-        ]
+        "keyTakeaways": [
+          "Think out loud while solving DSA: Brute force -> Bottleneck -> Optimal -> Dry run -> Edge cases -> Code.",
+          "Prepare 4 STAR stories (Situation, Task, Action, Result) for leadership, conflict, failure, and tight deadlines."
+        ],
+        "content": "### Interview Communication Framework\n1. **Clarify Constraints**: Ask about input sizes, negative values, duplicates, and null cases.\n2. **Explain Brute Force First**: Shows problem comprehension before optimizing.\n3. **Project Deep Dive**: Be ready to draw your project's database schema, API auth flow, and explain why you chose specific tools (e.g., MongoDB vs SQL, JWT, rate limiting)."
       }
     ]
   }

@@ -64,6 +64,8 @@ async function updateProfile(userId, payload) {
     'currentLevel',
     'education',
     'avatarUrl',
+    'pinnedSubjects',
+    'customVideoLinks',
   ];
 
   for (const field of updatableFields) {

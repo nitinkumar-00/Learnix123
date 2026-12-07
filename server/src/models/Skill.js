@@ -34,6 +34,7 @@ const skillSchema = new mongoose.Schema(
       required: true,
     },
     description: { type: String, required: true, trim: true, maxlength: 1000 },
+    content: { type: String, default: '', maxlength: 50000 },
     level: {
       type: String,
       enum: ['Beginner', 'Intermediate', 'Advanced'],

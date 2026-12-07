@@ -1,15 +1,28 @@
 const DsaTopic = require('../models/DsaTopic');
+const CodingProblem = require('../models/CodingProblem');
 const ApiError = require('../utils/ApiError');
 const progressService = require('./progress.service');
 
-function formatTopicWithProgress(topic, progressEntry) {
+function formatTopicWithProgress(topic, progressEntry, problemMap = new Map()) {
   const completedSubIds = new Set(progressEntry?.completedSubtopics || []);
-  const subtopics = (topic.subtopics || []).map((sub) => ({
-    _id: sub._id.toString(),
-    title: sub.title,
-    description: sub.description,
-    completed: completedSubIds.has(sub._id.toString()),
-  }));
+  const subtopics = (topic.subtopics || []).map((sub) => {
+    const slugs = sub.practiceProblemSlugs || [];
+    const practiceProblems = slugs
+      .map((slug) => problemMap.get(slug))
+      .filter(Boolean);
+    return {
+      _id: sub._id.toString(),
+      title: sub.title,
+      description: sub.description || '',
+      content: sub.content || '',
+      codeExample: sub.codeExample || '',
+      timeComplexity: sub.timeComplexity || '',
+      spaceComplexity: sub.spaceComplexity || '',
+      practiceProblemSlugs: slugs,
+      practiceProblems,
+      completed: completedSubIds.has(sub._id.toString()),
+    };
+  });
 
   const totalSubtopics = subtopics.length;
   const completedSubtopicsCount = subtopics.filter((s) => s.completed).length;
@@ -26,6 +39,8 @@ function formatTopicWithProgress(topic, progressEntry) {
     title: topic.title,
     slug: topic.slug,
     description: topic.description,
+    content: topic.content || '',
+    videoUrl: topic.videoUrl || '',
     order: topic.order,
     difficultyLevel: topic.difficultyLevel,
     resources: topic.resources || [],
@@ -38,6 +53,26 @@ function formatTopicWithProgress(topic, progressEntry) {
       completionPercent,
     },
   };
+}
+
+async function buildProblemLookup(topics) {
+  const slugs = Array.from(
+    new Set(
+      topics.flatMap((t) =>
+        (t.subtopics || []).flatMap((s) => s.practiceProblemSlugs || [])
+      )
+    )
+  );
+  if (slugs.length === 0) return new Map();
+  const problems = await CodingProblem.find({
+    slug: { $in: slugs },
+    isPublished: true,
+  })
+    .select('title slug difficulty topicTags')
+    .lean();
+  return new Map(
+    problems.map((p) => [p.slug, { _id: p._id.toString(), title: p.title, slug: p.slug, difficulty: p.difficulty }])
+  );
 }
 
 async function listTopics(userId, query = {}) {
@@ -55,12 +90,13 @@ async function listTopics(userId, query = {}) {
     progressService.ensureProgress(userId),
   ]);
 
+  const problemMap = await buildProblemLookup(topics);
   const progressMap = new Map(
     (progress.completedDsaTopics || []).map((item) => [item.topic.toString(), item])
   );
 
   return topics.map((topic) =>
-    formatTopicWithProgress(topic, progressMap.get(topic._id.toString()))
+    formatTopicWithProgress(topic, progressMap.get(topic._id.toString()), problemMap)
   );
 }
 
@@ -70,12 +106,15 @@ async function getTopicBySlug(userId, slug) {
     throw ApiError.notFound('DSA topic not found');
   }
 
-  const progress = await progressService.ensureProgress(userId);
+  const [progress, problemMap] = await Promise.all([
+    progressService.ensureProgress(userId),
+    buildProblemLookup([topic]),
+  ]);
   const progressEntry = (progress.completedDsaTopics || []).find(
     (item) => item.topic.toString() === topic._id.toString()
   );
 
-  return formatTopicWithProgress(topic, progressEntry);
+  return formatTopicWithProgress(topic, progressEntry, problemMap);
 }
 
 async function toggleTopicOrSubtopic(userId, slug, { subtopicId, completed } = {}) {

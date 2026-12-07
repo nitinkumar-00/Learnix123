@@ -1,5 +1,6 @@
 const { app, request, registerStudent } = require('./helpers');
 const DsaTopic = require('../src/models/DsaTopic');
+const VideoCourse = require('../src/models/VideoCourse');
 
 describe('Phase 2 – Profile, DSA & Progress APIs', () => {
   test('GET & PUT /api/v1/profile updates profile fields and checks email uniqueness', async () => {
@@ -111,5 +112,43 @@ describe('Phase 2 – Profile, DSA & Progress APIs', () => {
     expect(progRes.body.data.overview.dsa.completedTopics).toBe(1);
     expect(progRes.body.data.overview.streaks.currentStreak).toBe(1);
     expect(progRes.body.data.overview.totalXp).toBe(40);
+  });
+
+  test('Pinned subjects on StudentProfile and VideoCourse overrides persist per user', async () => {
+    const s1 = await registerStudent({ email: 'pins@learnix.test' });
+
+    const pinRes = await request(app)
+      .put('/api/v1/profile')
+      .set('Authorization', `Bearer ${s1.token}`)
+      .send({
+        pinnedSubjects: [
+          { slug: 'arrays', title: 'Arrays', kind: 'dsa', subtitle: 'Beginner', to: '/dsa' },
+        ],
+      });
+    expect(pinRes.status).toBe(200);
+    expect(pinRes.body.data.profile.pinnedSubjects).toHaveLength(1);
+
+    await VideoCourse.create({
+      slug: 'striver-a2z-dsa',
+      section: 'dsa',
+      category: 'Complete DSA',
+      title: 'Striver A2Z DSA Course',
+      summary: 'Full playlist',
+      videoUrl: 'https://www.youtube.com/playlist?list=PLgUwDviBIf0oF6QL8m22w1hIDC1vJ_BHz',
+    });
+
+    const listRes = await request(app)
+      .get('/api/v1/courses?section=dsa')
+      .set('Authorization', `Bearer ${s1.token}`);
+    expect(listRes.status).toBe(200);
+    expect(listRes.body.data.courses[0].videoUrl).toContain('PLgUwDviBIf0oF6QL8m22w1hIDC1vJ_BHz');
+
+    const customRes = await request(app)
+      .put('/api/v1/courses/striver-a2z-dsa/video')
+      .set('Authorization', `Bearer ${s1.token}`)
+      .send({ videoUrl: 'https://www.youtube.com/playlist?list=CUSTOM123', scope: 'personal' });
+    expect(customRes.status).toBe(200);
+    expect(customRes.body.data.course.videoUrl).toBe('https://www.youtube.com/playlist?list=CUSTOM123');
+    expect(customRes.body.data.course.isPersonalOverride).toBe(true);
   });
 });

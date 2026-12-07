@@ -6,23 +6,18 @@
     "description": "Modern C++ syntax, vectors, maps, sets, priority queues, and memory-safe coding for competitive programming.",
     "level": "Beginner",
     "relatedRoadmapSlug": "programming-fundamentals",
-    "recommendedActivities": ["Solve 10 Easy problems in C++", "Practice STL sort with custom lambda comparators"],
-    "resources": [
-      { "title": "cppreference – Containers", "url": "https://en.cppreference.com/w/cpp/container", "type": "doc" },
-      { "title": "GeeksforGeeks – C++ STL", "url": "https://www.geeksforgeeks.org/the-c-standard-template-library-stl/", "type": "article" }
-    ]
+    "content": "## C++ & STL Study Notes\n\n### Essential Containers & Complexities\n- `vector<T>`: Dynamic array — `push_back` `O(1)` amortized, random access `O(1)`.\n- `unordered_map<K, V>`: Hash map — `O(1)` average lookup/insert.\n- `map<K, V>` / `set<T>`: Red-Black Tree — `O(log n)` sorted iteration & `lower_bound`.\n- `priority_queue<int, vector<int>, greater<int>>`: Min-Heap (`O(log n)` push/pop).\n\n### Competitive Coding Tips\n- Pass large vectors by `const vector<int>&` to avoid expensive `O(n)` copies.\n- Use `long long` whenever sums or products can exceed `2 * 10^9`.",
+    "recommendedActivities": ["Solve 10 Easy problems in C++", "Practice STL sort with custom lambda comparators"]
   },
   {
     "name": "Java & Collections Framework",
     "slug": "java-collections",
     "category": "Programming",
-    "description": "Core Java OOP, ArrayList, HashMap, PriorityQueue, and clean stdin/stdout handling with Scanner/BufferedReader.",
+    "description": "Core Java OOP, ArrayList, HashMap, PriorityQueue, and clean stdin/stdout handling.",
     "level": "Beginner",
     "relatedRoadmapSlug": "programming-fundamentals",
-    "recommendedActivities": ["Implement two-sum using HashMap", "Review equals() and hashCode() contracts"],
-    "resources": [
-      { "title": "Oracle Java Collections Tutorial", "url": "https://docs.oracle.com/javase/tutorial/collections/", "type": "doc" }
-    ]
+    "content": "## Java & Collections Study Notes\n\n### Core Interfaces\n- `List`: `ArrayList` (`O(1)` get), `LinkedList` / `ArrayDeque` (use `ArrayDeque` as stack/queue instead of legacy `Stack`).\n- `Map`: `HashMap` (`O(1)` avg), `TreeMap` (`O(log n)` sorted keys).\n- `Set`: `HashSet`, `TreeSet`.\n\n### Interview Note\nWhenever using custom objects as `HashMap` keys or inside `HashSet`, always override both `equals()` and `hashCode()` consistently.",
+    "recommendedActivities": ["Implement two-sum using HashMap", "Review equals() and hashCode() contracts"]
   },
   {
     "name": "Python for Interviews & Scripting",
@@ -31,10 +26,8 @@
     "description": "Pythonic lists, dicts, sets, collections (deque, Counter), comprehensions, and clean algorithmic code.",
     "level": "Beginner",
     "relatedRoadmapSlug": "programming-fundamentals",
-    "recommendedActivities": ["Use collections.Counter on frequency problems", "Practice list/dict comprehensions"],
-    "resources": [
-      { "title": "Python Official Docs – Data Structures", "url": "https://docs.python.org/3/tutorial/datastructures.html", "type": "doc" }
-    ]
+    "content": "## Python Interview Study Notes\n\n### Must-Know Standard Library Tools\n- `collections.deque`: `O(1)` `append()`, `popleft()` for BFS & sliding window (avoid `list.pop(0)` which is `O(n)`!).\n- `collections.Counter` & `defaultdict`: Clean frequency maps.\n- `heapq`: Min-heap (`heappush`, `heappop`; negate numbers for max-heap).\n- `bisect.bisect_left`: Binary search lower bound in `O(log n)`.",
+    "recommendedActivities": ["Use collections.Counter on frequency problems", "Practice list/dict comprehensions"]
   },
   {
     "name": "React.js & Modern Frontend",
@@ -43,10 +36,8 @@
     "description": "Component architecture, hooks, state lifting, React Router, Axios API integration, and accessible forms.",
     "level": "Intermediate",
     "relatedRoadmapSlug": "web-development",
-    "recommendedActivities": ["Build a CRUD dashboard connected to REST APIs", "Write component tests with React Testing Library"],
-    "resources": [
-      { "title": "React Official Learn Guide", "url": "https://react.dev/learn", "type": "doc" }
-    ]
+    "content": "## React.js Study Notes\n\n### Core Concepts\n- **Virtual DOM & Reconciliation**: Keys help React match old/new elements without destroying DOM state.\n- **State & Props**: Props flow down read-only; callbacks bubble events up.\n- **Hooks**: `useState`, `useEffect`, `useCallback`, `useMemo`, `useRef`, `useContext`.\n\n### Common Interview Questions\n1. Difference between controlled and uncontrolled inputs.\n2. Why `useEffect` dependency arrays matter (stale closures & infinite loops).\n3. How Context API vs lifting state helps avoid prop drilling.",
+    "recommendedActivities": ["Build a CRUD dashboard connected to REST APIs", "Write component tests with React Testing Library"]
   },
   {
     "name": "Node.js & Express REST APIs",
@@ -55,10 +46,8 @@
     "description": "Layered backend architecture, JWT auth, express-validator, rate limiting, and error handling middleware.",
     "level": "Intermediate",
     "relatedRoadmapSlug": "web-development",
-    "recommendedActivities": ["Design a REST API with RBAC and pagination", "Write integration tests with Supertest"],
-    "resources": [
-      { "title": "Express.js Official Guide", "url": "https://expressjs.com/en/guide/using-middleware.html", "type": "doc" }
-    ]
+    "content": "## Node.js & Express Study Notes\n\n### Middleware Pipeline\nRequest -> `helmet` -> `cors` -> `express.json()` -> `rateLimit` -> Route Auth (`protect`) -> RBAC (`requireRole`) -> Validation -> Controller -> Error Handler (`(err, req, res, next)`).\n\n### Key Concepts\n- Non-blocking single-threaded Event Loop (`libuv` handles async I/O).\n- Never block the event loop with synchronous heavy CPU loops or `fs.*Sync` inside request handlers.",
+    "recommendedActivities": ["Design a REST API with RBAC and pagination", "Write integration tests with Supertest"]
   },
   {
     "name": "MongoDB & Mongoose Modeling",
@@ -67,10 +56,8 @@
     "description": "Document schema design, compound/text indexes, aggregation pipelines, and query optimization.",
     "level": "Intermediate",
     "relatedRoadmapSlug": "backend-development",
-    "recommendedActivities": ["Create text and unique compound indexes", "Practice $group and $match aggregation stages"],
-    "resources": [
-      { "title": "Mongoose Schema Guide", "url": "https://mongoosejs.com/docs/guide.html", "type": "doc" }
-    ]
+    "content": "## MongoDB & Mongoose Notes\n\n### Schema Modeling Tips\n- **Embed** small bounded subdocuments read together (e.g., `steps` inside `Roadmap`).\n- **Reference** (`ObjectId`) unbounded or independently queried collections (e.g., `CodingSubmission` -> `User`, `Problem`).\n- Use `{ select: false }` on sensitive fields like `passwordHash` and `hiddenTestCases`.",
+    "recommendedActivities": ["Create text and unique compound indexes", "Practice $group and $match aggregation stages"]
   },
   {
     "name": "SQL & Relational Database Design",
@@ -79,10 +66,8 @@
     "description": "Complex JOINs, window functions, BCNF normalization, ACID transactions, and B-Tree indexing.",
     "level": "Intermediate",
     "relatedRoadmapSlug": "backend-development",
-    "recommendedActivities": ["Write 10 JOIN & GROUP BY queries", "Review 1NF, 2NF, 3NF, BCNF with examples"],
-    "resources": [
-      { "title": "PostgreSQL SQL Tutorial", "url": "https://www.postgresql.org/docs/current/tutorial-sql.html", "type": "doc" }
-    ]
+    "content": "## SQL & DBMS Notes\n\n### Must-Know SQL Clauses Execution Order\n`FROM` / `JOIN` -> `WHERE` -> `GROUP BY` -> `HAVING` -> `SELECT` -> `DISTINCT` -> `ORDER BY` -> `LIMIT`.\n\n### Normalization Quick Summary\n- **1NF**: Atomic column values, no repeating groups.\n- **2NF**: 1NF + no partial dependency on a composite primary key.\n- **3NF**: 2NF + no transitive non-key dependencies.\n- **BCNF**: Every determinant is a candidate key.",
+    "recommendedActivities": ["Write 10 JOIN & GROUP BY queries", "Review 1NF, 2NF, 3NF, BCNF with examples"]
   },
   {
     "name": "Operating Systems & Concurrency",
@@ -91,10 +76,8 @@
     "description": "Processes vs threads, CPU scheduling, synchronization primitives, deadlocks, and virtual memory paging.",
     "level": "Intermediate",
     "relatedRoadmapSlug": "placement-preparation",
-    "recommendedActivities": ["Summarize deadlock prevention vs avoidance in Notes", "Compare mutex, semaphore, and condition variables"],
-    "resources": [
-      { "title": "GeeksforGeeks – Operating Systems", "url": "https://www.geeksforgeeks.org/operating-systems/", "type": "article" }
-    ]
+    "content": "## Operating Systems Study Notes\n\n### Process vs Thread\n- **Process**: Independent address space, heavy context switch, IPC needed to share data.\n- **Thread**: Shares code/data/heap within process; own stack & registers; lightweight context switch.\n\n### Synchronization & Deadlocks\n- **Mutex** (ownership-based binary lock) vs **Semaphore** (signaling counter).\n- Deadlock requires all 4 Coffman conditions simultaneously; breaking any one prevents deadlock.",
+    "recommendedActivities": ["Summarize deadlock prevention vs avoidance in Notes", "Compare mutex, semaphore, and condition variables"]
   },
   {
     "name": "Computer Networks & HTTP",
@@ -103,10 +86,8 @@
     "description": "OSI/TCP-IP layers, DNS resolution, TCP 3-way handshake, congestion control, TLS/HTTPS, and HTTP caching.",
     "level": "Intermediate",
     "relatedRoadmapSlug": "placement-preparation",
-    "recommendedActivities": ["Trace what happens when you enter a URL in a browser", "Review TCP vs UDP trade-offs"],
-    "resources": [
-      { "title": "MDN – How the Web Works", "url": "https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/How_the_Web_works", "type": "article" }
-    ]
+    "content": "## Computer Networks Study Notes\n\n### What Happens When You Type a URL?\n1. Browser checks cache -> OS DNS resolver queries Root/TLD/Authoritative DNS for IP.\n2. **TCP 3-Way Handshake** (`SYN` -> `SYN-ACK` -> `ACK`).\n3. **TLS Handshake** negotiates cipher & verifies server certificate for HTTPS.\n4. Browser sends `GET / HTTP/1.1` (or HTTP/2); server responds -> browser parses HTML/CSS/JS.",
+    "recommendedActivities": ["Trace what happens when you enter a URL in a browser", "Review TCP vs UDP trade-offs"]
   },
   {
     "name": "Git, GitHub & Docker",
@@ -115,11 +96,8 @@
     "description": "Branching workflows, rebasing, pull requests, Dockerfiles, and Docker Compose multi-container setups.",
     "level": "Beginner",
     "relatedRoadmapSlug": "backend-development",
-    "recommendedActivities": ["Containerize a Node + MongoDB service with Docker Compose", "Practice clean commit messages and PR reviews"],
-    "resources": [
-      { "title": "Pro Git Book", "url": "https://git-scm.com/book/en/v2", "type": "doc" },
-      { "title": "Docker Docs", "url": "https://docs.docker.com/get-started/", "type": "doc" }
-    ]
+    "content": "## Git & Docker Study Notes\n\n### Git Merge vs Rebase\n- `git merge`: Preserves full branch history with a merge commit (safe on shared branches).\n- `git rebase`: Replays commits linearly on top of target branch (keep local feature branches clean before PR, never rebase pushed shared `main`).\n\n### Docker Basics\n- **Image** = immutable blueprint built from `Dockerfile`; **Container** = running instance.",
+    "recommendedActivities": ["Containerize a Node + MongoDB service with Docker Compose", "Practice clean commit messages and PR reviews"]
   },
   {
     "name": "Technical Communication & STAR Storytelling",
@@ -128,10 +106,8 @@
     "description": "Articulating project architecture, trade-offs, teamwork conflicts, and leadership impact clearly in interviews.",
     "level": "Beginner",
     "relatedRoadmapSlug": "placement-preparation",
-    "recommendedActivities": ["Draft 5 STAR stories covering challenges and ownership", "Practice explaining your final-year project in 2 minutes"],
-    "resources": [
-      { "title": "Tech Interview Handbook – Behavioral Prep", "url": "https://www.techinterviewhandbook.org/behavioral-interview/", "type": "article" }
-    ]
+    "content": "## STAR Behavioral Framework\n\n- **S — Situation**: Brief 1–2 sentence context.\n- **T — Task**: Your specific responsibility/goal.\n- **A — Action**: Concrete technical/team steps *you* personally took (say \"I\", not just \"we\").\n- **R — Result**: Measurable outcome (latency, users, grade, delivery speed, lesson learned).",
+    "recommendedActivities": ["Draft 5 STAR stories covering challenges and ownership", "Practice explaining your final-year project in 2 minutes"]
   },
   {
     "name": "Quantitative Aptitude & Logical Reasoning",
@@ -140,10 +116,8 @@
     "description": "Speed math, percentages, probability, combinatorics, ratios, and logical reasoning for online assessments.",
     "level": "Beginner",
     "relatedRoadmapSlug": "placement-preparation",
-    "recommendedActivities": ["Time yourself on 20 aptitude questions in 25 minutes", "Review permutation & combination formulas"],
-    "resources": [
-      { "title": "IndiaBIX Aptitude", "url": "https://www.indiabix.com/aptitude/questions-and-answers/", "type": "practice" }
-    ]
+    "content": "## Aptitude Quick Revision\n\n- **Successive % change** `a%` and `b%`: net = `a + b + (a * b) / 100`.\n- **Conditional Probability**: `P(A|B) = P(A ∩ B) / P(B)`.\n- **Circular Permutations**: `(n - 1)!` ways (divide by 2 if clockwise/anticlockwise identical).",
+    "recommendedActivities": ["Time yourself on 20 aptitude questions in 25 minutes", "Review permutation & combination formulas"]
   },
   {
     "name": "ATS Resume & Interview Readiness",
@@ -152,9 +126,7 @@
     "description": "Resume formatting, quantified bullet crafting, mock interviews, and company-specific online test strategy.",
     "level": "Intermediate",
     "relatedRoadmapSlug": "placement-preparation",
-    "recommendedActivities": ["Upload your resume on Learnix Resume Analyzer and reach 80+ score", "Prepare 3 deep-dive questions on your projects"],
-    "resources": [
-      { "title": "Tech Interview Handbook – Resume Checklist", "url": "https://www.techinterviewhandbook.org/resume/", "type": "article" }
-    ]
+    "content": "## Placement Readiness Notes\n\n1. Use clean standard headings (`Education`, `Technical Skills`, `Projects`, `Experience`, `Certifications`).\n2. Always include GitHub + deployed links on projects.\n3. Run your PDF through the **Learnix Resume Analyzer** and close all high/medium severity suggestions before campus drives.",
+    "recommendedActivities": ["Upload your resume on Learnix Resume Analyzer and reach 80+ score", "Prepare 3 deep-dive questions on your projects"]
   }
 ]

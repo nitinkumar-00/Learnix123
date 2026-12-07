@@ -43,6 +43,28 @@ const studentProfileSchema = new mongoose.Schema(
       portfolio: { type: String, trim: true, maxlength: 250, default: '' },
     },
     avatarUrl: { type: String, trim: true, maxlength: 300, default: '' },
+    pinnedSubjects: {
+      type: [
+        {
+          slug: { type: String, required: true, trim: true, maxlength: 140 },
+          title: { type: String, required: true, trim: true, maxlength: 140 },
+          kind: { type: String, enum: ['dsa', 'roadmap', 'skill'], default: 'dsa' },
+          subtitle: { type: String, trim: true, maxlength: 160, default: '' },
+          to: { type: String, required: true, trim: true, maxlength: 200 },
+        },
+      ],
+      default: [],
+    },
+    customVideoLinks: {
+      type: [
+        {
+          key: { type: String, required: true, trim: true, maxlength: 120 },
+          title: { type: String, trim: true, maxlength: 160, default: '' },
+          videoUrl: { type: String, required: true, trim: true, maxlength: 500 },
+        },
+      ],
+      default: [],
+    },
   },
   { timestamps: true }
 );

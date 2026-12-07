@@ -6,6 +6,7 @@ const DsaTopic = require('../src/models/DsaTopic');
 const Roadmap = require('../src/models/Roadmap');
 const Skill = require('../src/models/Skill');
 const Event = require('../src/models/Event');
+const VideoCourse = require('../src/models/VideoCourse');
 const User = require('../src/models/User');
 
 describe('Phase 3 – Seed Data, Problem Verification & Admin Bootstrap', () => {
@@ -23,6 +24,7 @@ describe('Phase 3 – Seed Data, Problem Verification & Admin Bootstrap', () => 
     expect(first.roadmaps).toBe(5);
     expect(first.skills).toBeGreaterThanOrEqual(10);
     expect(first.events).toBeGreaterThanOrEqual(6);
+    expect(first.videoCourses).toBeGreaterThanOrEqual(7);
 
     // Run a second time to verify idempotent upserts (no duplicates, no crash)
     await seedDatabase();
@@ -32,6 +34,19 @@ describe('Phase 3 – Seed Data, Problem Verification & Admin Bootstrap', () => 
     expect(await Roadmap.countDocuments()).toBe(5);
     expect(await Skill.countDocuments()).toBe(first.skills);
     expect(await Event.countDocuments()).toBe(first.events);
+    expect(await VideoCourse.countDocuments()).toBe(first.videoCourses);
+
+    const arraysTopic = await DsaTopic.findOne({ slug: 'arrays' }).lean();
+    expect(arraysTopic.content.length).toBeGreaterThan(50);
+    expect(arraysTopic.subtopics[0].content.length).toBeGreaterThan(50);
+    expect(arraysTopic.subtopics[0].codeExample.length).toBeGreaterThan(20);
+
+    const webRoadmap = await Roadmap.findOne({ slug: 'web-development' }).lean();
+    expect(webRoadmap.overviewNotes.length).toBeGreaterThan(30);
+    expect(webRoadmap.steps[0].content.length).toBeGreaterThan(50);
+
+    const cppSkill = await Skill.findOne({ slug: 'cpp-stl' }).lean();
+    expect(cppSkill.content.length).toBeGreaterThan(50);
   });
 
   test('createOrPromoteAdmin creates admin and idempotently updates existing user to admin', async () => {

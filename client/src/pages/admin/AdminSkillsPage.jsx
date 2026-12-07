@@ -10,6 +10,7 @@ import FormField from '../../components/FormField';
 import ConfirmDialog from '../../components/ConfirmDialog';
 import Loader from '../../components/Loader';
 import ErrorMessage from '../../components/ErrorMessage';
+import MarkdownRenderer from '../../components/MarkdownRenderer';
 import { difficultyBadgeVariant } from '../../utils/formatters';
 
 const SKILL_CATEGORIES = [
@@ -28,6 +29,7 @@ const EMPTY_SKILL = {
   category: 'Programming',
   level: 'Beginner',
   description: '',
+  content: '',
   activitiesText: '',
   resourcesText: '',
 };
@@ -40,6 +42,7 @@ export default function AdminSkillsPage() {
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState(null);
   const [form, setForm] = useState(EMPTY_SKILL);
+  const [previewNotes, setPreviewNotes] = useState(false);
   const [saving, setSaving] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [deleting, setDeleting] = useState(false);
@@ -64,6 +67,7 @@ export default function AdminSkillsPage() {
   const openCreate = () => {
     setEditing(null);
     setForm(EMPTY_SKILL);
+    setPreviewNotes(false);
     setModalOpen(true);
   };
 
@@ -74,16 +78,18 @@ export default function AdminSkillsPage() {
       category: s.category,
       level: s.level || 'Beginner',
       description: s.description || '',
+      content: s.content || '',
       activitiesText: (s.recommendedActivities || []).join('\n'),
       resourcesText: (s.resources || []).map((r) => `${r.title} | ${r.url} | ${r.type || 'article'}`).join('\n'),
     });
+    setPreviewNotes(false);
     setModalOpen(true);
   };
 
   const handleSave = async (e) => {
     e.preventDefault();
     if (!form.name.trim() || !form.description.trim()) {
-      showToast('Name and description are required', 'error');
+      showToast('Name and summary description are required', 'error');
       return;
     }
 
@@ -92,6 +98,7 @@ export default function AdminSkillsPage() {
       category: form.category,
       level: form.level,
       description: form.description.trim(),
+      content: form.content,
       recommendedActivities: form.activitiesText.split('\n').map((l) => l.trim()).filter(Boolean),
       resources: form.resourcesText
         .split('\n')
@@ -107,10 +114,10 @@ export default function AdminSkillsPage() {
     try {
       if (editing) {
         await adminApi.updateSkill(editing._id, payload);
-        showToast('Skill updated');
+        showToast('Skill & notes updated');
       } else {
         await adminApi.createSkill(payload);
-        showToast('Skill created');
+        showToast('Skill & notes created');
       }
       setModalOpen(false);
       await loadSkills();
@@ -137,7 +144,16 @@ export default function AdminSkillsPage() {
   };
 
   const columns = [
-    { key: 'name', header: 'Skill', render: (s) => <span className="font-medium text-slate-900">{s.name}</span> },
+    {
+      key: 'name',
+      header: 'Skill',
+      render: (s) => (
+        <div>
+          <p className="font-medium text-slate-900">{s.name}</p>
+          <p className="text-xs text-slate-500">{s.content ? 'Has study notes' : 'Summary only'}</p>
+        </div>
+      ),
+    },
     { key: 'category', header: 'Category', render: (s) => <Badge variant="info">{s.category}</Badge> },
     { key: 'level', header: 'Level', render: (s) => <Badge variant={difficultyBadgeVariant(s.level)}>{s.level}</Badge> },
     {
@@ -145,8 +161,13 @@ export default function AdminSkillsPage() {
       header: 'Actions',
       render: (s) => (
         <div className="flex gap-2">
-          <button type="button" onClick={() => openEdit(s)} className="p-1.5 text-slate-600 hover:bg-slate-100 rounded">
-            <Pencil className="w-4 h-4" />
+          <button
+            type="button"
+            onClick={() => openEdit(s)}
+            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-700 border border-slate-300 rounded hover:bg-slate-50"
+          >
+            <Pencil className="w-3.5 h-3.5" />
+            <span>Author Notes</span>
           </button>
           <button type="button" onClick={() => setDeleteTarget(s)} className="p-1.5 text-red-600 hover:bg-red-50 rounded">
             <Trash2 className="w-4 h-4" />
@@ -159,20 +180,23 @@ export default function AdminSkillsPage() {
   return (
     <div className="space-y-5">
       <div className="flex justify-between items-center">
-        <h2 className="text-lg font-semibold text-slate-900">Manage Skills</h2>
+        <div>
+          <h2 className="text-lg font-semibold text-slate-900">Author Skills & Study Guides</h2>
+          <p className="text-xs text-slate-500">Write structured cheat sheets and interview Q&A notes for each skill.</p>
+        </div>
         <button
           type="button"
           onClick={openCreate}
           className="inline-flex items-center gap-1.5 px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700"
         >
           <Plus className="w-4 h-4" />
-          <span>Add Skill</span>
+          <span>New Skill</span>
         </button>
       </div>
 
       {loading ? <Loader /> : error ? <ErrorMessage message={error} onRetry={loadSkills} /> : <Table columns={columns} data={skills} />}
 
-      <Modal isOpen={modalOpen} onClose={() => setModalOpen(false)} title={editing ? 'Edit Skill' : 'Create Skill'} size="lg">
+      <Modal isOpen={modalOpen} onClose={() => setModalOpen(false)} title={editing ? `Edit Skill: ${editing.name}` : 'Create Skill'} size="xl">
         <form onSubmit={handleSave} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <FormField label="Skill Name" required>
@@ -206,15 +230,38 @@ export default function AdminSkillsPage() {
               </select>
             </FormField>
           </div>
-          <FormField label="Description" required>
-            <textarea
-              rows={3}
+          <FormField label="Short Description" required>
+            <input
+              type="text"
               value={form.description}
               onChange={(e) => setForm((p) => ({ ...p, description: e.target.value }))}
               className="w-full px-3 py-2 border border-slate-300 rounded-md text-sm"
             />
           </FormField>
-          <FormField label="Recommended Activities (one per line)">
+
+          <div className="space-y-1">
+            <div className="flex justify-between items-center">
+              <label className="text-sm font-medium text-slate-700">Study Notes & Cheat Sheet (Markdown)</label>
+              <button type="button" onClick={() => setPreviewNotes((p) => !p)} className="text-xs text-blue-600 hover:underline">
+                {previewNotes ? 'Edit' : 'Preview'}
+              </button>
+            </div>
+            {previewNotes ? (
+              <div className="p-3.5 border border-slate-200 rounded bg-slate-50 max-h-56 overflow-y-auto">
+                <MarkdownRenderer content={form.content || '_Empty_'} />
+              </div>
+            ) : (
+              <textarea
+                rows={6}
+                value={form.content}
+                onChange={(e) => setForm((p) => ({ ...p, content: e.target.value }))}
+                placeholder="Write concepts, code syntax, interview Q&A..."
+                className="w-full px-3 py-2 border border-slate-300 rounded-md text-xs font-mono"
+              />
+            )}
+          </div>
+
+          <FormField label="Recommended Practice Activities (one per line)">
             <textarea
               rows={3}
               value={form.activitiesText}
@@ -222,7 +269,7 @@ export default function AdminSkillsPage() {
               className="w-full px-3 py-2 border border-slate-300 rounded-md text-xs"
             />
           </FormField>
-          <FormField label="Resources (one per line: Title | URL | type)">
+          <FormField label="Optional Reference Links (Title | URL | type — optional)">
             <textarea
               rows={2}
               value={form.resourcesText}
@@ -235,7 +282,7 @@ export default function AdminSkillsPage() {
               Cancel
             </button>
             <button type="submit" disabled={saving} className="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 disabled:opacity-50">
-              {saving ? 'Saving...' : 'Save Skill'}
+              {saving ? 'Saving...' : 'Publish Skill & Notes'}
             </button>
           </div>
         </form>

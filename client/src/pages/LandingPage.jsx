@@ -8,6 +8,7 @@ import {
   TrendingUp,
   CheckCircle2,
   ArrowRight,
+  PlayCircle,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
@@ -15,12 +16,17 @@ const FEATURES = [
   {
     icon: BookOpen,
     title: 'DSA Preparation',
-    desc: 'Structured topics from Arrays to Dynamic Programming with subtopic checklists and curated study resources.',
+    desc: 'Structured topics from Arrays to Dynamic Programming with lecture notes, dry runs, code examples & Striver playlist.',
   },
   {
     icon: Code2,
     title: 'Coding Practice & Daily Problem',
     desc: 'Practice in C++, Java, Python, and JavaScript using the built-in Monaco editor and Judge0 execution.',
+  },
+  {
+    icon: PlayCircle,
+    title: 'Placement Guides & Video Courses',
+    desc: 'In-depth CS Core explanations (OS, DBMS, CN, OOPs), HR playbooks, and embedded full YouTube courses.',
   },
   {
     icon: Map,
@@ -33,14 +39,9 @@ const FEATURES = [
     desc: 'Upload your PDF resume for rule-based ATS section checks, keyword analysis, and downloadable reports.',
   },
   {
-    icon: Calendar,
-    title: 'Campus Events & Notes',
-    desc: 'Manage subject notes with full-text search and register for hackathons, workshops, and webinars.',
-  },
-  {
     icon: TrendingUp,
-    title: 'Progress & Placement Prep',
-    desc: 'Track daily streaks, problem counts by difficulty, skill mastery, and placement readiness.',
+    title: 'Progress & Campus Events',
+    desc: 'Track daily streaks, solved problem counts, pinned subjects, personal notes, and campus events.',
   },
 ];
 
@@ -86,14 +87,14 @@ export default function LandingPage() {
         <section className="bg-white border-b border-slate-200 py-14 sm:py-20">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
             <span className="inline-block px-3 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-200 mb-4">
-              B.Tech Student Learning & Placement Platform
+              B.Tech Student Learning &amp; Placement Platform
             </span>
             <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
               Prepare systematically for software engineering placements in one workspace
             </h1>
             <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto">
-              Learnix brings together DSA tracking, daily coding challenges, role-based roadmaps,
-              skill development, PDF resume analysis, notes, and campus events.
+              Learnix brings together DSA tracking, embedded video courses, daily coding challenges,
+              role-based roadmaps, PDF resume analysis, notes, and campus events.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
               <Link
@@ -140,15 +141,15 @@ export default function LandingPage() {
               <ul className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1 text-sm text-slate-600">
                 <li className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-blue-600" />
-                  30+ curated coding problems across Easy, Medium & Hard
+                  30+ curated coding problems across Easy, Medium &amp; Hard
                 </li>
                 <li className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-blue-600" />
-                  Daily IST notifications & streak reminders
+                  Embedded Striver DSA &amp; Placement YouTube courses
                 </li>
                 <li className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-blue-600" />
-                  Private PDF resume storage & downloadable analysis reports
+                  Private PDF resume storage &amp; downloadable analysis reports
                 </li>
                 <li className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-blue-600" />
@@ -157,18 +158,14 @@ export default function LandingPage() {
               </ul>
             </div>
             <Link
-              to="/register"
-              className="shrink-0 px-5 py-2.5 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700"
+              to={isAuthenticated ? '/dashboard' : '/register'}
+              className="px-5 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 shrink-0"
             >
-              Start Learning
+              {isAuthenticated ? 'Continue Learning' : 'Start Free Today'}
             </Link>
           </div>
         </section>
       </main>
-
-      <footer className="bg-white border-t border-slate-200 py-5 text-center text-xs text-slate-500">
-        Learnix – Student Learning, Skill Development and Career Preparation Platform
-      </footer>
     </div>
   );
 }

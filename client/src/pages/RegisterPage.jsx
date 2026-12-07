@@ -57,7 +57,7 @@ export default function RegisterPage() {
           Learnix
         </Link>
         <h2 className="mt-2 text-xl font-semibold text-slate-900">Create your student account</h2>
-        <p className="mt-1 text-sm text-slate-600">Start tracking DSA, coding practice, roadmaps & placements</p>
+        <p className="mt-1 text-sm text-slate-600">Start tracking DSA, coding practice, roadmaps &amp; placements</p>
       </div>
 
       <div className="sm:mx-auto sm:w-full sm:max-w-md bg-white border border-slate-200 rounded-lg shadow-sm p-6 sm:p-8">

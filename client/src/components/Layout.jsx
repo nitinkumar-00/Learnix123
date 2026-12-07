@@ -31,17 +31,20 @@ const ROUTE_TITLES = [
 
 export function Layout({ navItems = STUDENT_NAV_ITEMS, sidebarTitle = 'Learnix', sidebarSubtitle = 'Student Portal' }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
   const location = useLocation();
 
   const matched = ROUTE_TITLES.find(([prefix]) => location.pathname.startsWith(prefix));
   const pageTitle = matched ? matched[1] : sidebarTitle;
 
   return (
-    <div className="min-h-screen flex bg-slate-50">
+    <div className="min-h-screen flex bg-slate-50 text-slate-900">
       <Sidebar
         navItems={navItems}
         mobileOpen={mobileOpen}
         onClose={() => setMobileOpen(false)}
+        collapsed={collapsed}
+        onToggleCollapse={() => setCollapsed((c) => !c)}
         title={sidebarTitle}
         subtitle={sidebarSubtitle}
       />

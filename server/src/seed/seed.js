@@ -5,12 +5,14 @@ const CodingProblem = require('../models/CodingProblem');
 const Roadmap = require('../models/Roadmap');
 const Skill = require('../models/Skill');
 const Event = require('../models/Event');
+const VideoCourse = require('../models/VideoCourse');
 
 const dsaTopicsData = require('./data/dsaTopics.json');
 const problemsData = require('./data/problems.json');
 const roadmapsData = require('./data/roadmaps.json');
 const skillsData = require('./data/skills.json');
 const eventsData = require('./data/events.json');
+const videoCoursesData = require('./data/videoCourses.json');
 
 async function seedDatabase() {
   const dsaSlugMap = new Map();
@@ -83,12 +85,23 @@ async function seedDatabase() {
     eventsUpserted += 1;
   }
 
+  let coursesUpserted = 0;
+  for (const course of videoCoursesData) {
+    await VideoCourse.findOneAndUpdate(
+      { slug: course.slug },
+      { $set: { ...course, isPublished: true } },
+      { upsert: true, new: true, runValidators: true }
+    );
+    coursesUpserted += 1;
+  }
+
   return {
     dsaTopics: dsaSlugMap.size,
     problems: problemsUpserted,
     roadmaps: roadmapSlugMap.size,
     skills: skillsUpserted,
     events: eventsUpserted,
+    videoCourses: coursesUpserted,
   };
 }
 

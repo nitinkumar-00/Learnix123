@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider } from './context/AuthContext';
 import { NotificationProvider } from './context/NotificationContext';
 import { ToastProvider } from './hooks/useToast';
@@ -40,8 +41,9 @@ import AdminActivityPage from './pages/admin/AdminActivityPage';
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <AuthProvider>
+    <ThemeProvider>
+      <BrowserRouter>
+        <AuthProvider>
         <NotificationProvider>
           <ToastProvider>
             <Routes>
@@ -100,7 +102,8 @@ export default function App() {
             <ToastContainer />
           </ToastProvider>
         </NotificationProvider>
-      </AuthProvider>
-    </BrowserRouter>
+        </AuthProvider>
+      </BrowserRouter>
+    </ThemeProvider>
   );
 }

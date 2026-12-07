@@ -62,6 +62,17 @@ const updateProfileValidator = [
   optionalUrl('links.linkedin'),
   optionalUrl('links.portfolio'),
   optionalUrl('avatarUrl'),
+  body('pinnedSubjects').optional().isArray().withMessage('pinnedSubjects must be an array'),
+  body('pinnedSubjects.*.slug').optional().isString().trim().notEmpty(),
+  body('pinnedSubjects.*.title').optional().isString().trim().notEmpty(),
+  body('pinnedSubjects.*.kind').optional().isIn(['dsa', 'roadmap', 'skill']),
+  body('pinnedSubjects.*.to').optional().isString().trim().notEmpty(),
+  body('customVideoLinks').optional().isArray().withMessage('customVideoLinks must be an array'),
+  body('customVideoLinks.*.key').optional().isString().trim().notEmpty(),
+  body('customVideoLinks.*.videoUrl')
+    .optional()
+    .isURL({ protocols: ['http', 'https'], require_protocol: true })
+    .withMessage('Video link must start with http:// or https://'),
 ];
 
 module.exports = { updateProfileValidator };

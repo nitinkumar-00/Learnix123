@@ -35,6 +35,18 @@ if (!env.isTest) {
   app.use(morgan(env.isProd ? 'combined' : 'dev'));
 }
 
+app.get('/', (req, res) => {
+  res.status(200).json({
+    success: true,
+    data: {
+      service: 'Learnix API',
+      health: '/api/v1/health',
+      apiBase: '/api/v1',
+    },
+    message: 'Learnix backend is running',
+  });
+});
+
 app.use('/api/v1', apiLimiter, v1Routes);
 
 app.use(notFound);

@@ -21,6 +21,7 @@ function formatRoadmapWithProgress(roadmap, progressDoc) {
     title: roadmap.title,
     slug: roadmap.slug,
     description: roadmap.description,
+    overviewNotes: roadmap.overviewNotes || '',
     category: roadmap.category,
     level: roadmap.level,
     estimatedWeeks: roadmap.estimatedWeeks,
