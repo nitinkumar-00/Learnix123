@@ -298,4 +298,5 @@ npm test
 - **Monaco Editor CDN**: `@monaco-editor/react` loads Monaco editor worker assets from CDN by default on first open in the browser (requires internet access unless bundled locally).
 - **Single-instance Cron Scheduling**: `node-cron` runs inside the Node process; multi-replica production deployments should move scheduled jobs to a single worker or distributed scheduler.
 #   L e a r n i x 1 2 3  
+ #   L e a r n i x  
  
